@@ -57,3 +57,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_channel_pager.cpp -o test_channel_pager
       - name: Run channel pager test
         run: ./test_channel_pager
+      - name: Compile channel display model test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_channel_display_model.cpp -o test_channel_display_model
+      - name: Run channel display model test
+        run: ./test_channel_display_model
