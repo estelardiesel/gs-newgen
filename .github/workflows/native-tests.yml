@@ -69,3 +69,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_diagnostic_application.cpp -o test_diagnostic_application
       - name: Run diagnostic application test
         run: ./test_diagnostic_application
+      - name: Compile button debounce test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_button_debouncer.cpp -o test_button_debouncer
+      - name: Run button debounce test
+        run: ./test_button_debouncer
