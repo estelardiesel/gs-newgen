@@ -53,3 +53,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_full_scan_simulation.cpp -o test_full_scan_simulation
       - name: Run full scan simulation test
         run: ./test_full_scan_simulation
+      - name: Compile channel pager test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_channel_pager.cpp -o test_channel_pager
+      - name: Run channel pager test
+        run: ./test_channel_pager
