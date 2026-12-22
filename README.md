@@ -27,7 +27,7 @@ Repositório privado de desenvolvimento do analisador automático de tensões DC
 - Valores do mapa e medições de bancada são referências, não limites automáticos de aprovação. Tolerâncias precisam ser validadas.
 - A faixa 0–28 V é faixa funcional DC, não imunidade a transientes automotivos.
 
-## Estrutura
+## Requisito obrigatório da PCB\n- PCB final 100% SMD; componentes PTH não serão utilizados sem aprovação explícita. Ver `hardware/design/PCB_SMD_DESIGN_RULES.md`.\n\n## Estrutura
 - `firmware/`: firmware ESP32.
 - `hardware/kicad/`: esquemáticos e PCB.
 - `simulation/`: simulações eletrônicas.
