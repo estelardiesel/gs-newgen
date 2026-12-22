@@ -73,3 +73,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_button_debouncer.cpp -o test_button_debouncer
       - name: Run button debounce test
         run: ./test_button_debouncer
+      - name: Compile ADC chip select test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_adc_chip_select.cpp -o test_adc_chip_select
+      - name: Run ADC chip select test
+        run: ./test_adc_chip_select
