@@ -5,25 +5,26 @@ Repositório privado de desenvolvimento do analisador automático de tensões DC
 ## Escopo V1
 - ESP32-WROOM-32 como controlador inicial.
 - TFT colorida de 3,5" como interface.
-- 36 posições físicas de chicote, com caminhos de medição individualizados.
+- **50 entradas físicas independentes:** 46 pinos numerados (01–46) mais CH, CL, A e B.
+- Aquisição automática sequencial, um canal por vez; sem exigência de simultaneidade.
 - Medição passiva de tensão contínua (DC), faixa funcional planejada de 0 a 28 V.
 - Maioria dos sinais esperada abaixo de 5 V.
 - Alimentação da ECU em 24 V nominal, a partir de entrada externa Jack 8–30 V.
 - Linhas 30, 15 e GND conforme pinagem validada.
 - Diagnóstico automático; sem injeção de sinais, acionamento de solenoides ou comunicação CAN ativa na V1.
-- CAN-H e CAN-L serão apenas monitorados passivamente.
+- CH e CL são entradas independentes para observação passiva dos pontos identificados como comunicação; A e B também são entradas separadas.
 
 ## Hardware já disponível
 - ESP32-WROOM-32 DevKit.
 - Adaptador de bornes MRD068A.
-- Módulo MCP2515 existente no laboratório, mas fora da arquitetura V1.
+- Módulo MCP2515 existente no laboratório, fora da arquitetura V1.
 
 ## Decisões de engenharia
 - Não conectar sinais da ECU diretamente ao ESP32, MRD068A ou ADC.
-- Alimentação/terra da ECU não devem ser confundidos com os 31 pontos restantes de sinal.
-- A proteção de sobrecorrente deve ser implementada em hardware, independente do firmware.
-- Corrente de consumo observada em bancada: aproximadamente 140 mA; limite preliminar de 200 mA ainda depende de ensaio de partida/inrush.
-- Valores do mapa de pinos são referências documentais, não limites de aprovação. Tolerâncias precisam ser validadas em bancada com módulos funcionais.
+- Alimentação/terra da ECU não devem ser confundidos com entradas de sinal.
+- Proteção de sobrecorrente implementada em hardware, independente do firmware.
+- Corrente observada em bancada: aproximadamente 140 mA; limite preliminar de 200 mA depende de ensaio de partida/inrush.
+- Valores do mapa e medições de bancada são referências, não limites automáticos de aprovação. Tolerâncias precisam ser validadas.
 - A faixa 0–28 V é faixa funcional DC, não imunidade a transientes automotivos.
 
 ## Estrutura
@@ -36,4 +37,4 @@ Repositório privado de desenvolvimento do analisador automático de tensões DC
 - `tests/`: procedimentos e resultados de bancada.
 
 ## Estado atual
-Inicialização do repositório e documentação de arquitetura. Firmware de interface é demonstrativo e ainda não lê ADC/ECU reais. Não conectar uma ECU real com base apenas neste protótipo de interface.
+Firmware de interface e painel web são protótipos; ainda não há aquisição real integrada. Não conectar ECU real antes da revisão e validação do front-end e da alimentação.
