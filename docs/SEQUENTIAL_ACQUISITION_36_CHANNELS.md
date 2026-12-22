@@ -1,34 +1,46 @@
-# Estratégia de aquisição sequencial — 36 canais
+# Estratégia de aquisição sequencial — 50 entradas
 
-## Decisão confirmada
-O GS-NEWGEN fará varredura automática sequencial: um canal por vez, em ciclo contínuo durante a etapa de aquisição. Os 36 pontos físicos permanecem individualizados eletricamente; não serão unidos entre si. A leitura não precisa ser simultânea.
+## Configuração confirmada pelo responsável do projeto
+O equipamento deverá considerar exatamente os pontos exibidos na ferramenta de referência:
+- 46 posições numeradas: 01 a 46.
+- Entrada CH independente.
+- Entrada CL independente.
+- Entrada A independente.
+- Entrada B independente.
 
-## Valores de referência de bancada
-O responsável pelo projeto confirmou que os valores registrados no mapeamento GS1, inclusive os pontos de comunicação A1/CAN-H e A4/CAN-L, foram medidos em bancada por ele. Preservar esses valores como referências observadas na condição de ensaio registrada. Eles não devem ser substituídos por valores genéricos de CAN veicular.
+Total: **50 entradas físicas independentes**.
 
-## Arquitetura candidata
-- Cinco ADCs multiplexados de oito canais (por exemplo, ADS8688) podem atender 36 entradas, deixando quatro posições de reserva.
-- Todos os ADCs podem compartilhar o barramento SPI, cada um com seu próprio chip-select, se a integridade de sinal e o driver forem validados.
-- Alternativamente, avaliar menos ADCs com multiplexadores externos; somente escolher após comparar custo, impedância, fuga, proteção, settling e crosstalk.
-- Cada canal deve manter seu próprio front-end de proteção/atenuação e identificação física.
-- Alimentação da ECU, retornos de terra e sinais de comunicação precisam de classificação elétrica própria; não presumir que todo ponto seja uma entrada genérica de alta impedância.
+A aquisição será automática e sequencial, um canal por vez. Não é necessário medir todos simultaneamente.
 
-## Temporização de varredura
-A frequência final não está definida. Para cada mudança de canal:
-1. Selecionar o canal.
-2. Aguardar tempo de acomodação do multiplexador/front-end/ADC.
-3. Fazer uma ou mais conversões de descarte, se ensaios demonstrarem necessidade.
-4. Amostrar e aplicar calibração individual.
-5. Registrar timestamp e qualidade da amostra.
-6. Avançar para o próximo canal.
+## Organização lógica
+- Índices de firmware 0–45: pinos numerados 01–46.
+- Índice 46: CH.
+- Índice 47: CL.
+- Índice 48: A.
+- Índice 49: B.
 
-Definir tempo de acomodação e frequência de atualização por ensaio com fonte de bancada e multímetro de referência. Não prometer simultaneidade nem frequência antes de medir.
+A identificação apresentada ao operador deve usar os rótulos acima, não apenas os índices internos.
 
-## Diagnóstico
-- Uma amostra isolada não basta para classificar falha: usar janela de estabilidade/filtro e critérios definidos por canal.
-- Comparar com limites min/max validados para a mesma condição de bancada.
-- Distinguir: dentro da faixa, fora da faixa, instável, sem leitura, ADC/comunicação com erro e limite ainda não validado.
-- A interface deve mostrar a hora/ordem da leitura e pode indicar que os canais são varridos sequencialmente.
+## Referências de bancada
+Os valores registrados no mapeamento GS1, inclusive os pontos CAN confirmados pelo responsável como medidos em bancada, devem ser preservados. Não substituir por valores genéricos. Registrar a condição de ensaio e não converter valor nominal em tolerância min/max sem validação.
 
-## Segurança
-A varredura de software não substitui proteção individual de entrada, limitação de corrente e corte de alimentação em hardware. Primeiro validar cada front-end isoladamente, depois o conjunto com fonte limitada e cargas de teste; só então conectar ECU.
+## Arquitetura de ADC candidata
+- Sete ADCs multiplexados de oito canais (ADS8688 como candidato) dariam 56 entradas, 50 utilizadas e seis reservas.
+- A escolha não está fechada: comparar sete ADCs com alternativas de multiplexadores externos/ADC de maior densidade.
+- Todos os sinais exigem front-end de proteção e atenuação apropriado à faixa DC de até 28 V.
+- O ADC candidato não aceita 28 V diretamente.
+- Considerar carga de entrada, impedância, fuga, acomodação, crosstalk, proteção e calibração.
+
+## Sequência
+1. Selecionar a próxima entrada.
+2. Aguardar acomodação do front-end e ADC.
+3. Descartar conversões iniciais se os ensaios indicarem necessidade.
+4. Amostrar, calibrar e registrar a qualidade.
+5. Avançar até a entrada 50 e reiniciar o ciclo.
+
+## Segurança e diagnóstico
+- Alimentação 30/15 e GND precisam de classificação elétrica própria.
+- CH e CL serão medidos passivamente em DC; sem comunicação CAN ativa na V1.
+- A e B serão mantidos separados.
+- Não marcar aprovação/reprovação sem limites min/max validados por canal.
+- Proteção de corrente e desligamento seguro não podem depender apenas do firmware.
