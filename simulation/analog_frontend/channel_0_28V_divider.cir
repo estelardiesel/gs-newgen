@@ -1,13 +1,15 @@
-* GS-NEWGEN — candidate input divider, one channel
-* Educational/engineering model only; not a production circuit.
-* Includes nominal 1 Mohm ADC input resistance.
-Vin IN 0 DC 28
+* GS-NEWGEN — one-channel 0–28 V divider study
+* Engineering model only. Not a production circuit.
+* ADS8688 input modeled as 1 Mohm to AIN_GND.
+* Rtop=220k, Rbottom=100k. Protection/filter parasitics not included.
+Vin IN 0 DC 0
 R_TOP IN ADC 220k
 R_BOTTOM ADC 0 100k
 R_ADC ADC 0 1Meg
-.op
+
 .control
-op
+* Sweep connector voltage from 0 V to 28 V in 0.5 V increments.
+dc Vin 0 28 0.5
 print v(IN) v(ADC)
 .endc
 .end
