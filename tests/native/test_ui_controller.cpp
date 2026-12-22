@@ -12,7 +12,7 @@ int main() {
   assert(ui.screen() == UiScreen::SCANNING);
   ui.updateProgress(25, 50);
   assert(ui.scanProgress() == 50);
-  ui.onButton(UiButton::INFO);
+  ui.onButton(UiButton::CONFIRM);
   assert(ui.screen() == UiScreen::SCANNING); // no navigation during scan
   ui.scanCompleted(true);
   assert(ui.screen() == UiScreen::RESULTS);
