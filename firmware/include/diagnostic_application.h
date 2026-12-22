@@ -39,10 +39,9 @@ public:
   }
 
   void onButton(UiButton button) {
-    if (button == UiButton::START) {
-      startFromOperator(0); // Platform code should call startFromOperator with millis().
-      return;
-    }
+    // START must be routed through startFromOperator(millis()) so the
+    // acquisition deadline always uses a real monotonic platform timestamp.
+    if (button == UiButton::START) return;
     ui_.onButton(button);
   }
 
