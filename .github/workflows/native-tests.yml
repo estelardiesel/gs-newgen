@@ -41,3 +41,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_acquisition_manager.cpp -o test_acquisition_manager
       - name: Run acquisition manager test
         run: ./test_acquisition_manager
+      - name: Compile diagnostic coordinator test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_diagnostic_coordinator.cpp -o test_diagnostic_coordinator
+      - name: Run diagnostic coordinator test
+        run: ./test_diagnostic_coordinator
