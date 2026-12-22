@@ -17,7 +17,7 @@
 7. TFT: alimentar conforme módulo exato e consumo de backlight; não presumir tensão antes da seleção.
 
 ## Por que regular 24 V para a ECU
-A fonte externa pode estar em 30 V. A ECU deve receber 24 V regulados; portanto, o ramo ECU necessita buck. Com entrada mínima de 24 V, selecionar conversor com margem de dropout adequada e confirmar regulação sob carga no limite inferior de entrada.
+A fonte externa varia de 24 a 30 V, enquanto a ECU deve receber 24 V regulados. Um buck simples não consegue manter 24 V regulados quando a entrada está exatamente em 24 V, pois precisa de margem de dropout. Para cumprir literalmente 24–30 V de entrada e 24 V regulados na saída, selecionar conversor buck-boost com faixa e corrente adequadas. Alternativamente, seria necessário elevar a tensão mínima do Jack, mas essa não é a decisão atual.
 
 ## Estimativa de potência — referência, não dimensionamento final
 - 24 V × 0,14 A = 3,36 W para a carga observada.
@@ -43,7 +43,7 @@ A fonte externa pode estar em 30 V. A ECU deve receber 24 V regulados; portanto,
 ## Pendências antes de BOM/esquemático final
 1. Definir limite de corrente ECU após medir inrush e variação.
 2. Definir monitoramento e corte de corrente.
-3. Selecionar buck 24 V, 5 V e 3,3 V com faixa de entrada 24–30 V e análise térmica.
+3. Selecionar buck-boost 24 V, buck 5 V e regulador/conversor 3,3 V com faixa de entrada 24–30 V e análise térmica.
 4. Confirmar consumo TFT/backlight.
 5. Confirmar consumo ADS8688 × 7 e referência.
 6. Desenhar proteção de entrada e desacoplamento.
