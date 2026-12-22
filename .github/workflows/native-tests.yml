@@ -20,7 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate ADS8688IDBT pin map\n        run: python3 tools/validate_ads8688_pinmap.py\n      - name: Compile scan scheduler test\n        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_scan_scheduler.cpp -o test_scan_scheduler
+      - name: Validate ADS8688IDBT pin map
+        run: python3 tools/validate_ads8688_pinmap.py
+      - name: Compile scan scheduler test\n        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_scan_scheduler.cpp -o test_scan_scheduler
       - name: Run scan scheduler test
         run: ./test_scan_scheduler
       - name: Compile ADS8688 mapping test
