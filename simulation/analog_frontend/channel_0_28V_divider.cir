@@ -1,0 +1,13 @@
+* GS-NEWGEN — candidate input divider, one channel
+* Educational/engineering model only; not a production circuit.
+* Includes nominal 1 Mohm ADC input resistance.
+Vin IN 0 DC 28
+R_TOP IN ADC 220k
+R_BOTTOM ADC 0 100k
+R_ADC ADC 0 1Meg
+.op
+.control
+op
+print v(IN) v(ADC)
+.endc
+.end
