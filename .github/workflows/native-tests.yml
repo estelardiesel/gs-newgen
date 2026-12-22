@@ -61,3 +61,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_channel_display_model.cpp -o test_channel_display_model
       - name: Run channel display model test
         run: ./test_channel_display_model
+      - name: Compile UI controller test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ui_controller.cpp -o test_ui_controller
+      - name: Run UI controller test
+        run: ./test_ui_controller
