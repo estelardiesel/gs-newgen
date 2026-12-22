@@ -1,0 +1,21 @@
+# KiCad temporary and backup files
+*-backups/
+*.kicad_prl
+*.lck
+*.bak
+*.tmp
+_autosave-*
+fp-info-cache
+sym-lib-table.cache
+
+# Local Python / MCP environment
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Firmware build artifacts
+.pio/
+build/
+dist/
