@@ -33,3 +33,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ads8688_commands.cpp -o test_ads8688_commands
       - name: Run ADS8688 command test
         run: ./test_ads8688_commands
+      - name: Compile diagnostic health test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_diagnostic_health.cpp -o test_diagnostic_health
+      - name: Run diagnostic health test
+        run: ./test_diagnostic_health
