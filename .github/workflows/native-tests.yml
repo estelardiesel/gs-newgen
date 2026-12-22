@@ -1,0 +1,23 @@
+name: Native firmware logic tests
+
+on:
+  push:
+    paths:
+      - 'firmware/include/**'
+      - 'tests/native/**'
+      - '.github/workflows/native-tests.yml'
+  pull_request:
+    paths:
+      - 'firmware/include/**'
+      - 'tests/native/**'
+      - '.github/workflows/native-tests.yml'
+
+jobs:
+  scan-scheduler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_scan_scheduler.cpp -o test_scan_scheduler
+      - name: Run native test
+        run: ./test_scan_scheduler
