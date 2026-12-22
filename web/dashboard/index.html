@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GS-NEWGEN | Diagnóstico</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--line:#26364c;--muted:#9aabc1;--text:#edf4ff;--green:#40d49a;--amber:#f3bd59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}h1{font-size:22px;margin:0}small,.muted{color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--amber)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.card,section{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.value{font-size:26px;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}.pending{color:var(--amber)}.note{margin-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:650px){main{padding:14px}.cards{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style></head><body><main>
+<header><div><h1>GS-NEWGEN</h1><small>GS PRO 1.0 · Painel de diagnóstico</small></div><span class="tag">PROTÓTIPO — SEM CONEXÃO</span></header>
+<div class="cards"><div class="card"><small>Perfil do módulo</small><div class="value">GS1</div></div><div class="card"><small>Posições mapeadas</small><div class="value">36</div></div><div class="card"><small>Estado do teste</small><div class="value pending">Aguardando</div></div></div>
+<section><h2>Leituras de tensão</h2><p class="muted">Aguardando integração com ESP32. Nenhum valor representa medição real.</p>
+<table><thead><tr><th>Posição</th><th>Tensão</th><th>Referência</th><th>Estado</th></tr></thead><tbody><tr><td colspan="4" class="pending">Sem dados de aquisição disponíveis.</td></tr></tbody></table>
+<div class="note">A aprovação dos canais só será habilitada após calibração e validação dos limites por pino.</div></section></main></body></html>
