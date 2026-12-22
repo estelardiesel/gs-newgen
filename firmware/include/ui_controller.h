@@ -4,7 +4,7 @@
 
 namespace gsnewgen {
 enum class UiScreen : uint8_t { HOME, SCANNING, RESULTS, FAULT, INFO };
-enum class UiButton : uint8_t { NONE, START, NEXT, BACK, INFO };
+enum class UiButton : uint8_t { NONE, START, NEXT, BACK, CONFIRM };
 
 class UiController {
 public:
@@ -34,7 +34,7 @@ public:
             screen_ == UiScreen::FAULT) screen_ = UiScreen::HOME;
         else if (screen_ == UiScreen::SCANNING) screen_ = UiScreen::HOME;
         break;
-      case UiButton::INFO:
+      case UiButton::CONFIRM:
         if (screen_ != UiScreen::SCANNING) screen_ = UiScreen::INFO;
         break;
       case UiButton::NONE:
