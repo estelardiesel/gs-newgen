@@ -39,6 +39,7 @@ public:
   bool start(uint32_t nowMs) {
     if (active_) return false;
     clearSnapshot(working_);
+    clearSnapshot(published_); // never expose a previous scan as current while a new scan runs
     working_.sequence = ++sequence_;
     working_.startedAtMs = nowMs;
     nextInput_ = 0;
