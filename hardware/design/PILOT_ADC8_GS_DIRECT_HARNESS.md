@@ -18,13 +18,13 @@ A placa piloto será ligada diretamente ao chicote da GS: oito fios de sinal dos
 
 O pinout mecânico final do conector e o mapeamento de cada sinal para os pinos reais da GS devem ser confirmados com a tabela de pinagem oficial do projeto antes de fabricar o chicote.
 
-## Topologia de referência
-A entrada é tratada como medição single-ended referenciada ao GND da GS. A referência do chicote deve entrar na placa por caminho dedicado e protegido, e conectar ao plano de referência analógica no ponto definido pelo layout. Não passar corrente de retorno de potência pelo caminho de medição.
+## Referência analógica
+O ADS8688 é single-ended: cada AIN_nP mede em relação ao respectivo AIN_nGND. Para a aplicação, os AIN_nGND serão referenciados ao GND analógico comum da placa, ligado ao GS_GND_REF pelo caminho dedicado definido no layout. O datasheet permite ±0,1 V no pino AIN_nGND em relação ao GND do ADC, mas isso não deve ser tratado como margem normal de aterramento.
 
-Cada canal usa uma célula própria. O retorno/referência AINnGND do ADS8688 será conectado conforme circuito recomendado pela TI para operação single-ended; não criar oito terras independentes nem unir arbitrariamente os pinos negativos ao DGND.
+A TI recomenda resistência externa equivalente nos caminhos AIN_nP e AIN_nGND para minimizar offset por impedância de fonte. Portanto, o matching será calculado após caracterizar a impedância dos pinos da GS; não escolher resistores aleatoriamente.
 
 ## Separação de alimentação
-A alimentação da eletrônica da placa permanece independente da GS na PILOT-ADC8 (fontes reguladas de bancada +5VA e +3V3 durante validação). O GND de referência da GS será comum ao domínio analógico de medição conforme estratégia de aterramento revisada. Isso não significa alimentar o ADC a partir da GS.
+A alimentação da eletrônica da placa permanece independente da GS na PILOT-ADC8 (fontes reguladas de bancada +5VA e DVDD/+3V3 durante validação). O GND da alimentação da bancada e GS_GND_REF terão referência comum no ponto definido pelo projeto, após verificação de diferença de potencial.
 
 ## Proteção e limites
 - Não conectar pinos da GS diretamente ao ADS8688.
@@ -32,16 +32,16 @@ A alimentação da eletrônica da placa permanece independente da GS na PILOT-AD
 - 0–28 V DC é faixa de sinal do projeto, mas não representa imunidade a transientes automotivos.
 - Dimensionar resistores, clamp e filtro após conhecer impedância da fonte GS, corrente máxima permitida, transientes e erro admissível.
 - Avaliar falhas de ligação: GND ausente, inversão do chicote, curto de sinal a GND e aplicação acidental de alimentação.
-- Recomendar proteção de entrada e sequência de conexão com a GS desenergizada na fase de bancada.
+- Na fase de bancada, conectar com a GS desenergizada e seguir procedimento de validação.
 
 ## Testes de validação
 1. Com GS desconectada, verificar continuidade do chicote e ausência de curto entre sinais.
 2. Alimentar a placa apenas pelas fontes reguladas de bancada.
-3. Conectar GND de referência da GS primeiro, com a GS desligada, conforme procedimento de bancada aprovado.
-4. Confirmar ausência de diferença de potencial perigosa entre os terras antes de ligar sinais.
+3. Verificar diferença de potencial entre GND da bancada e GS_GND_REF antes de interligá-los.
+4. Conectar o retorno GS_GND_REF pelo ponto dedicado.
 5. Testar um canal com fonte limitada e tensão conhecida.
 6. Repetir nos oito canais e comparar com multímetro de referência.
 7. Só depois realizar ensaio controlado com módulo GS.
 
-## Questão em aberto
-A arquitetura de referência está definida; os valores do front-end e o aterramento final não estão liberados até revisar o circuito de entrada TI e medir/confirmar impedância de saída dos pinos GS, corrente de carga permitida e envelope de transientes.
+## Estado
+A interface do chicote está definida. Topologia final de aterramento, matching de impedância e valores do front-end permanecem pendentes de caracterização dos pinos GS e revisão do layout recomendado pela TI.
