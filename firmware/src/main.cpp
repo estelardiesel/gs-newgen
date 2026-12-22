@@ -34,9 +34,9 @@ void header(const char* title) {
   tft.fillScreen(BG);
   tft.fillRect(0,0,480,48,NAVY);
   tft.setTextColor(TFT_WHITE,NAVY);
-  tft.drawString("GS PRO 1.0",16,10,4);
+  tft.drawString("GS-NEWGEN",16,10,4);
   tft.setTextColor(0x7DFF,NAVY);
-  tft.drawRightString("GS-NEWGEN | DEMO",464,17,2);
+  tft.drawRightString("PROTOTIPO | DEMO",464,17,2);
   tft.setTextColor(TFT_WHITE,BG);
   tft.drawString(title,18,61,2);
   tft.drawFastHLine(18,88,444,0x4A69);
@@ -49,8 +49,8 @@ void home() {
   tft.setTextColor(TFT_WHITE,PANEL); tft.drawString("--.- V",32,140,4);
   tft.setTextColor(AMBER,PANEL); tft.drawString("NAO CONECTADO",220,148,2);
   tft.fillRoundRect(18,197,212,72,10,PANEL);
-  tft.setTextColor(MUTED,PANEL); tft.drawString("POSICOES",30,207,2);
-  tft.setTextColor(TFT_WHITE,PANEL); tft.drawString("36",30,231,4);
+  tft.setTextColor(MUTED,PANEL); tft.drawString("CANAIS",30,207,2);
+  tft.setTextColor(TFT_WHITE,PANEL); tft.drawString("50",30,231,4);
   tft.fillRoundRect(244,197,218,72,10,PANEL);
   tft.setTextColor(MUTED,PANEL); tft.drawString("RESULTADO",256,207,2);
   tft.setTextColor(AMBER,PANEL); tft.drawString("AGUARDANDO",256,235,2);
