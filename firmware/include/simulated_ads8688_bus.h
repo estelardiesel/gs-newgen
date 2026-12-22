@@ -26,7 +26,7 @@ public:
     }
     ++frameCount_;
     lastCommand_ = command;
-    if ((command & 0xFC00u) == ADS8688_CMD_MANUAL_CHANNEL_BASE) {
+    if ((command & 0xC000u) == ADS8688_CMD_MANUAL_CHANNEL_BASE) {
       selectedChannel_ = static_cast<uint8_t>((command >> 10) & 0x07u);
     }
     // Synthetic deterministic pattern for software integration tests only.
