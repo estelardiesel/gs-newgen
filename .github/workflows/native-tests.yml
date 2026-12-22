@@ -49,3 +49,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ads8688_driver_sim.cpp -o test_ads8688_driver_sim
       - name: Run ADS8688 simulated driver test
         run: ./test_ads8688_driver_sim
+      - name: Compile full scan simulation test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_full_scan_simulation.cpp -o test_full_scan_simulation
+      - name: Run full scan simulation test
+        run: ./test_full_scan_simulation
