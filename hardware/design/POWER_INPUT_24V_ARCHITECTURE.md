@@ -1,73 +1,54 @@
-# GS-NEWGEN — arquitetura da alimentação principal 24 V (Power Rev A)
+# GS-NEWGEN — alimentação principal 24–30 V DC (Power Rev B)
 
-## Requisitos confirmados
-- Entrada pelo jack DC: tensão mínima definida pelo projeto = 24 V DC.
-- O instrumento possui alimentação própria; não utiliza a alimentação da GS para alimentar seus circuitos.
-- A GS fornece os sinais de medição e o GS_GND_REF do chicote.
-- O GND de medição pode precisar de referência comum ao domínio analógico; portanto, a alimentação independente não significa isolamento galvânico.
-- TFT 3,5" sem touch.
-- ESP32-WROOM-32.
-- Sete ADS8688 para a arquitetura final de 50 canais.
-- PCB 100% SMD, sem BGA/CSP/WLCSP/LGA/QFN/DFN, preparada para soldagem manual.
+## Faixa de entrada definida para projeto
+- Tensão mínima de operação na entrada: 24 V DC.
+- Tensão máxima contínua de projeto: 30 V DC.
+- O circuito deve operar continuamente em toda a faixa de 24–30 V.
+- 30 V é limite contínuo de projeto, não limite de surto nem tensão máxima absoluta de sobrevivência.
+- Transientes acima de 30 V, polaridade reversa, ESD e eventos de conexão/desconexão precisam de proteção coordenada e ensaios específicos.
 
-## Arquitetura funcional proposta
-J_PWR (24V_IN)
+## Arquitetura funcional
+J_PWR (24–30V_IN)
+ -> fusível/proteção de sobrecorrente
  -> proteção de polaridade reversa
- -> fusível ou proteção eletrônica de sobrecorrente
- -> proteção contra surtos/transientes dimensionada para a fonte e ambiente
- -> filtro EMI de entrada
- -> conversor buck principal
- -> barramento intermediário regulado
- -> conversores/reguladores locais:
-    +5VA_ADC (alimentação analógica ADS8688, conforme datasheet)
-    +3V3_DIG (ESP32, lógica e I/O ADC quando compatível)
-    trilho TFT (conforme módulo TFT específico)
-    trilhos auxiliares se exigidos por periféricos.
+ -> TVS e filtro de entrada coordenados
+ -> conversor buck primário com ampla faixa de entrada
+ -> trilhos locais regulados:
+    +5VA_ADC para alimentação analógica dos ADS8688
+    +3V3_DIG para ESP32, lógica e interface digital
+    V_TFT conforme o módulo TFT 3,5" escolhido.
 
-## Estratégia recomendada
-- Usar um buck primário de ampla faixa de entrada, com margem real acima da tensão máxima esperada na entrada; 24 V é o mínimo de operação, não o máximo.
-- Não selecionar o conversor apenas por "24 V nominal". Definir V_IN_MAX, surtos, polaridade, potência, eficiência e dissipação.
-- Separar fisicamente o estágio de potência do front-end analógico e dos ADS8688.
-- Usar reguladores locais de baixo ruído para trilhos analógicos quando necessário, alimentados a partir do barramento intermediário.
-- Dimensionar o trilho 3V3 para pico de corrente do ESP32 durante transmissão Wi-Fi/Bluetooth, se essas funções forem usadas.
-- Dimensionar TFT pela especificação do módulo real, incluindo backlight; não assumir que todo display TFT 3,5" usa a mesma tensão/corrente.
-- Prever sequência de partida, reset supervisor e sinal POWER_GOOD para manter ESP32/ADC em estado definido durante rampas.
-- Incluir medição de tensão da entrada e dos trilhos para diagnóstico de falhas.
+## Critérios de seleção do estágio de potência
+1. A tensão máxima de operação recomendada do controlador/buck deve exceder 30 V com margem; não usar componente cuja tensão nominal seja exatamente 30 V.
+2. Considerar controlador/conversor com rating de entrada de 60 V como ponto de partida preferencial, sujeito à análise de transientes e tensão de clamp real.
+3. MOSFETs, diodos, capacitores, resistores de sensing e demais componentes do caminho de entrada devem ter ratings coordenados com o maior clamp e derating térmico.
+4. O TVS deve ter VRWM acima da tensão contínua máxima real e tensão de clamp suficientemente baixa para proteger o restante do circuito na corrente de surto prevista. Não escolher apenas por "TVS de 30 V".
+5. O fusível deve coordenar com a corrente de entrada, energia de falha e capacidade de interrupção da fonte.
+6. O filtro EMI não pode comprometer estabilidade do conversor; verificar amortecimento e layout.
+7. Se o adaptador de 24 V puder produzir overshoot ou tolerância acima de 30 V, medir/obter sua especificação antes de selecionar TVS.
 
-## Retornos e aterramento
-- Separar caminho de corrente pulsante do buck e backlight do caminho de referência analógica.
-- Manter plano de GND contínuo quando recomendado pelo fabricante dos ADCs; controlar o posicionamento e o retorno de correntes.
-- GS_GND_REF entra por conector dedicado e se conecta ao domínio de referência analógica em ponto controlado.
-- Não conduzir corrente de ESP32, TFT, backlight ou conversores pelo fio GS_GND_REF.
-- Não declarar isolamento galvânico: se o usuário desejar isolamento entre instrumento e GS, será necessário estágio isolado de sinais/alimentação, com custo e complexidade adicionais.
+## Nota sobre o ambiente
+O GS-NEWGEN é alimentado por adaptador externo de 24 V, não diretamente pelo barramento elétrico do veículo. Não assumir automaticamente todos os ensaios de load dump automotivo; definir o ambiente real do adaptador e do cabo. Se o instrumento vier a ser alimentado por fonte veicular, será necessária revisão de proteção para transientes automotivos severos.
 
-## Dimensionamento — dados ainda necessários
-1. V_IN_MAX real da fonte/adaptador e faixa de transientes.
-2. Potência/corrente máxima do módulo TFT específico.
-3. Corrente de pico e periféricos do ESP32.
-4. Correntes reais dos trilhos analógicos/digitais para sete ADS8688.
-5. Eficiência e elevação térmica admissíveis no gabinete.
-6. Uso ou não de Wi-Fi/Bluetooth durante a varredura.
+## Trilhos de saída
+- +5VA_ADC: alimentar AVDD dos ADS8688 de acordo com datasheet e com regulagem/filtragem apropriadas.
+- +3V3_DIG: ESP32, lógica e IOVDD/DVDD conforme pinout e datasheet dos ADCs.
+- V_TFT: definir pelo módulo específico, incluindo backlight.
+- Prever power-good/reset e supervisão de subtensão/sobretensão conforme arquitetura.
 
-Não assumir consumo da GS de 90–110 mA como orçamento da fonte do instrumento: é consumo global do módulo GS, não do GS-NEWGEN.
+## Retornos
+- Correntes pulsantes do conversor e do backlight devem ter caminhos curtos e não atravessar o retorno analógico.
+- GS_GND_REF entra por conexão dedicada ao domínio analógico conforme estratégia de aterramento.
+- Alimentação própria não implica isolamento galvânico.
 
-## Política de componentes e montagem
-- Todos os componentes da PCB SMD.
-- Proibidos BGA, CSP, WLCSP, LGA, QFN e DFN.
-- Preferir controladores e MOSFETs em SOIC/TSSOP/SOT-23/SOT-223/DPAK/TO-252 ou TO-263, com terminais expostos e soldáveis.
-- Passivos 0805 preferenciais; 0603 apenas quando necessário.
-- Componentes de proteção em SMA/SMB/SMC/SOD-123 ou packages equivalentes com terminais acessíveis, conforme energia e dissipação.
-- Nenhum footprint/MPN será aprovado sem conferir datasheet e land pattern.
-
-## Ensaios da fonte
-1. Inspeção e teste de curto antes de energizar.
-2. Alimentar com fonte de bancada limitada em corrente.
-3. Testar entrada no mínimo de 24 V e no máximo de projeto definido.
-4. Validar todos os trilhos sem placas/cargas sensíveis conectadas.
-5. Aplicar carga eletrônica por trilho e verificar regulação, ripple e temperatura.
-6. Testar partida, desligamento, brownout e curto protegido.
-7. Medir ruído acoplado ao front-end ADC.
-8. Só integrar ADC/ESP32/TFT após aprovação do estágio de alimentação.
+## Testes necessários
+- Operação contínua em 24 V, tensão nominal do adaptador e 30 V.
+- Medir ripple, regulação, partida, desligamento e brownout.
+- Aplicar carga máxima calculada em cada trilho.
+- Verificar temperatura de CI, indutor, diodo/MOSFET e TVS.
+- Testar polaridade reversa e eventos de surto com equipamento apropriado, em bancada controlada.
+- Medir ruído acoplado aos canais ADC.
+- Não conectar GS real até validar fonte e front-end separadamente.
 
 ## Estado
-Arquitetura funcional preliminar. Ainda não é esquema elétrico fechado e não contém valores, MPNs ou footprints liberados. A seleção de componentes aguarda tensão máxima da fonte, corrente do display e orçamento de potência completo.
+Faixa contínua 24–30 V registrada como requisito de projeto. MPNs, valores de TVS, fusível, buck, indutor e capacitores ainda não liberados; dependem de fonte/adaptador real, orçamento de potência e envelope de transientes.
