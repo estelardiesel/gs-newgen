@@ -5,6 +5,9 @@ on:
     paths:
       - 'firmware/include/**'
       - 'tests/native/**'
+      - 'hardware/design/ADS8688IDBT_PIN_MAP.csv'
+      - 'hardware/kicad/symbols/ADS8688IDBT.lib'
+      - 'tools/validate_ads8688_pinmap.py'
       - '.github/workflows/native-tests.yml'
   pull_request:
     paths:
@@ -17,8 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile scan scheduler test
-        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_scan_scheduler.cpp -o test_scan_scheduler
+      - name: Validate ADS8688IDBT pin map\n        run: python3 tools/validate_ads8688_pinmap.py\n      - name: Compile scan scheduler test\n        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_scan_scheduler.cpp -o test_scan_scheduler
       - name: Run scan scheduler test
         run: ./test_scan_scheduler
       - name: Compile ADS8688 mapping test
