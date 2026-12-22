@@ -29,3 +29,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_voltage_scaling.cpp -o test_voltage_scaling
       - name: Run voltage scaling test
         run: ./test_voltage_scaling
+      - name: Compile ADS8688 command test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ads8688_commands.cpp -o test_ads8688_commands
+      - name: Run ADS8688 command test
+        run: ./test_ads8688_commands
