@@ -26,7 +26,7 @@ A fonte externa pode estar em 30 V. A ECU deve receber 24 V regulados; portanto,
 - Somar potência dos sete ADCs, ESP32, TFT e perdas para dimensionar fonte externa, conectores, trilhas e térmica.
 
 ## Proteção e controle
-- Limitação de corrente do ramo ECU implementada em hardware, não apenas software.
+- Limitação de corrente do ramo ECU com ajuste interno fixo por componentes (resistores/configuração de fábrica), sem potenciômetro acessível ao operador; implementar em hardware, não apenas software.
 - ESP32 monitora corrente, mas corte continua funcional se firmware travar.
 - Saída ECU desligada por padrão durante boot/reset e após falha.
 - STOP solicita desligamento; proteção de hardware tem prioridade.
