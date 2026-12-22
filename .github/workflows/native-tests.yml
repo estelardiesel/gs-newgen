@@ -25,3 +25,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ads8688_mapping.cpp -o test_ads8688_mapping
       - name: Run ADS8688 mapping test
         run: ./test_ads8688_mapping
+      - name: Compile voltage scaling test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_voltage_scaling.cpp -o test_voltage_scaling
+      - name: Run voltage scaling test
+        run: ./test_voltage_scaling
