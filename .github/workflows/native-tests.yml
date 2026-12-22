@@ -65,3 +65,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ui_controller.cpp -o test_ui_controller
       - name: Run UI controller test
         run: ./test_ui_controller
+      - name: Compile diagnostic application test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_diagnostic_application.cpp -o test_diagnostic_application
+      - name: Run diagnostic application test
+        run: ./test_diagnostic_application
