@@ -45,3 +45,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_diagnostic_coordinator.cpp -o test_diagnostic_coordinator
       - name: Run diagnostic coordinator test
         run: ./test_diagnostic_coordinator
+      - name: Compile ADS8688 simulated driver test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ads8688_driver_sim.cpp -o test_ads8688_driver_sim
+      - name: Run ADS8688 simulated driver test
+        run: ./test_ads8688_driver_sim
