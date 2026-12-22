@@ -13,11 +13,15 @@ on:
       - '.github/workflows/native-tests.yml'
 
 jobs:
-  scan-scheduler:
+  native-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile native test
+      - name: Compile scan scheduler test
         run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_scan_scheduler.cpp -o test_scan_scheduler
-      - name: Run native test
+      - name: Run scan scheduler test
         run: ./test_scan_scheduler
+      - name: Compile ADS8688 mapping test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/native/test_ads8688_mapping.cpp -o test_ads8688_mapping
+      - name: Run ADS8688 mapping test
+        run: ./test_ads8688_mapping
