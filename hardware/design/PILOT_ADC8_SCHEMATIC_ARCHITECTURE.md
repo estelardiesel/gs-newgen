@@ -74,3 +74,7 @@ Antes de calcular RIN, RHI/RLO, C e DPROT:
 
 ## Status
 Arquitetura de esquemático definida. Nenhum valor analógico, MPN de proteção, footprint ou arquivo Gerber liberado para fabricação.
+
+
+## Referência de pinagem validada
+Usar `hardware/design/ADS8688IDBT_PINOUT_VERIFIED.md` como fonte de trabalho para o símbolo do ADS8688IDBT. A arquitetura foi complementada por `hardware/design/ADS8688_FRONT_END_CORRECTION.md`: cada canal deve considerar o par AIN_nP/AIN_nGND; AUX_IN/AUX_GND é auxiliar; pino 35 DNC; AVDD e DVDD são redes distintas. Não assumir ligação direta dos retornos de canal ao GND digital. Confirmar cada conexão com o datasheet TI antes de gerar o esquemático de fabricação.
