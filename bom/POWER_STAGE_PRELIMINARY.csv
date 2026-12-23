@@ -13,9 +13,10 @@ RFB_U1,2,5V feedback divider,TBD,0805,53.6k/10.2k example values only,CANDIDATE,
 COMP_U1,1 set,Compensation network,TBD,0805,Not selected,OPEN,WEBENCH/TINA loop analysis and load transient test
 RRT_U1,1,Frequency resistor,TBD,0805,200k nominal 500kHz,CANDIDATE,Confirm frequency range and exact datasheet equation
 U2,1,5V to 3V3 synchronous buck,TPS54202H,SOT-23-6 DDC,3.3V 1.5A design target,CANDIDATE,Thermal test at load and solderability
-L2,1,Secondary buck inductor,TBD,Shielded SMD,6.8uH Isat >=2.2A target,CANDIDATE,DCR Irms Isat and acoustic behavior
+L2,1,Secondary buck inductor,TBD,Shielded SMD,10uH Isat >=2.2A target per TI 3.3V table,CANDIDATE,DCR Irms Isat and acoustic behavior
 CIN_U2,2,Secondary buck input capacitors,TBD,0805,10uF X7R + 100nF,CANDIDATE,Effective capacitance and voltage rating
 CBOOT_U2,1,Bootstrap capacitor,TBD,0805,100nF X7R,CANDIDATE,Voltage rating and placement
 COUT_U2,2,Secondary buck output capacitors,TBD,1206/1210,2x47uF X7R 10V nominal; >=47uF effective target,CANDIDATE,DC bias effective C and transient response
 RFB_U2,2,3V3 feedback divider,TBD,0805,100k/22.1k 1%,CANDIDATE,Verify output tolerance with Vref range
+CFF_U2,1,Feed-forward capacitor,TBD,0805,56pF across upper feedback resistor,CANDIDATE,Validate loop phase margin and transient response
 SUP1,1,Power-good/reset supervisor,TBD,SOT-23/SOIC gull-wing,3V3 threshold; open-drain outputs preferred,OPEN,Select threshold delay and power-on reset behavior
