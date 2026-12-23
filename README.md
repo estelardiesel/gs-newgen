@@ -99,3 +99,6 @@ A revisão `hardware/design/GS1_SIGNAL_CLASSIFICATION_AND_ANALOG_FRONT_END_REV_K
 
 ### Aquisição exclusivamente estática — revisão L
 Escopo confirmado: medir somente níveis de tensão DC nos pinos. Sem frequência/pulsos, decodificação CAN, acionamento de bobinas ou teste de continuidade nesta versão. Arquitetura de varredura sequencial por multiplexadores e ADS8688 documentada em `hardware/design/STATIC_VOLTAGE_ONLY_ACQUISITION_ARCHITECTURE_REV_L.md`. Interfaces CAN e frequência marcadas como não instaladas na BOM.
+
+### Entrada estática e lógica dos multiplexadores — revisão M
+A revisão `hardware/design/STATIC_INPUT_CHANNEL_PROTECTION_AND_MUX_LOGIC_REV_M.md` corrige a compatibilidade lógica: multiplexador alimentado em 3,3V é preferível para controle direto pelo ESP32. O divisor 1MΩ/120kΩ é apenas estudo para 0–30V, e proteção fail-safe por pino, inclusive com equipamento desligado e falha de resistor, continua pendente. O CD74HC4067 não está aprovado; fuga pode comprometer precisão.
