@@ -70,3 +70,5 @@ A entrada 24–30 V requer um ramo buck-boost independente para manter 24 V regu
 
 ### Revisão do conversor regulado da ECU
 A revisão Rev C passa a avaliar prioritariamente o LTC3789EGN#PBF em SSOP-28, com laço de limitação média de corrente de saída integrado. Ver `hardware/design/ECU_24V_LTC3789_SSOP28_ENGINEERING_STUDY_REV_C.md`. O estudo LTC3780 SSOP-24 permanece como alternativa secundária. A proteção contra surtos na entrada até o pino VIN é um bloqueio obrigatório antes da montagem/ligação da ECU.
+
+A proteção da entrada foi revisada para a faixa 24–30V e o controlador LTC3789: consultar `hardware/design/INPUT_PROTECTION_LTC3789_LTC4367_REV_B.md`. SMBJ33A não é aprovado como clamp isolado; LTC4367 MSOP-8 com MOSFETs externos é candidato de desconexão por sobretensão/reversão.
