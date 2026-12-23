@@ -16,8 +16,9 @@ Repositório privado de desenvolvimento do instrumento de medição e diagnósti
 - AUX_A e AUX_B são entradas independentes; pinagem física pendente.
 
 ## Alimentação do instrumento
-- Entrada externa por jack: tensão mínima definida de 24 V DC.
-- Tensão máxima contínua e perfil de transientes do jack: ainda precisam ser definidos antes da seleção final do conversor e das proteções.
+- Fonte externa: fonte DC estabilizada nominal de 24 V.
+- Faixa contínua admitida no jack: 24–30 V DC.
+- O perfil de transientes da fonte e do cabo ainda será qualificado em bancada; não ligar diretamente a bateria ou barramento automotivo.
 - A alimentação do instrumento é independente da alimentação da ECU GS.
 - A faixa de medição de 0–28/30 V dos pontos da ECU não define a faixa de entrada do jack.
 - Árvore preliminar proposta: entrada protegida → 5 V para AVDD dos ADS8688 → 3,3 V para ESP32 e lógica digital.
