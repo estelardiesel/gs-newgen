@@ -90,3 +90,6 @@ A fonte auxiliar de 8,072V para o LTC3789 está estudada em `hardware/design/EXT
 
 ### Alimentação lógica 5V/3V3 — revisão I
 A revisão `hardware/design/LOGIC_POWER_RAILS_5V_3V3_REV_I.md` substitui os conversores com PowerPAD/THN por candidatos de terminais laterais: LMR50410Y5FQDBVRQ1 (5V) e TLV62568DBVT (3V3). Ambos permanecem candidatos até validação térmica e medição do consumo real do ESP32, TFT, ADC e periféricos. A BOM preliminar foi atualizada; não há liberação de compra ou fabricação.
+
+### Aquisição analógica — revisão J
+A arquitetura de aquisição ADS8688 + ESP32 por SPI, com 8 canais multiplexados, alimentação analógica de 5V e I/O de 3,3V, está documentada em `hardware/design/ANALOG_ACQUISITION_ADS8688_ESP32_TFT_REV_J.md`. A rede de entrada permanece aberta até importar a tabela verificada de tensões dos pinos GS1/GS2. O ADC nunca receberá diretamente 24/30V; o divisor 270k/100k está registrado apenas como estudo para canais comprovadamente 0–30V.
