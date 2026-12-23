@@ -21,11 +21,12 @@ RFB_U2,2,3V3 feedback divider,TBD,0805,100k/22.1k 1%,CANDIDATE,Verify output tol
 CFF_U2,1,Feed-forward capacitor,TBD,0805,56pF across upper feedback resistor,CANDIDATE,Validate loop phase margin and transient response
 SUP1,1,Power-good/reset supervisor,TBD,SOT-23/SOIC gull-wing,3V3 threshold; open-drain outputs preferred,OPEN,Select threshold delay and power-on reset behavior
 
-U_ECU,1,24V regulated ECU buck-boost controller,LTC3780EG#PBF,SSOP-24 gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify crossover at VIN=VOUT; full MOSFET/inductor/sense/compensation design and thermal tests
+U_ECU,1,24V regulated ECU buck-boost controller,LTC3789EGN#PBF,SSOP-28 narrow gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify 30V continuous and input transients below 38V operating/40V abs; crossover, current loops and thermal tests
 Q_ECU,4,External N-channel MOSFETs,TBD,SO-8 or gull-wing package,Voltage and current ratings TBD,OPEN,Select VDS RDSon Qg SOA and thermal performance
-L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,Value TBD after ripple/current-mode design,OPEN,Calculate for VIN 24/27/30V and crossover; Isat/Irms/DCR
-RS_ECU,1,Converter current sense resistor,TBD,2512 or larger SMD,Value TBD from LTC3780 sense threshold,OPEN,Use exact datasheet limits and Kelvin routing
-U_ECU_PROT,1,Independent ECU output circuit breaker,LTC4368-1/-2,MSOP-10,50mV forward sense threshold candidate,CANDIDATE,Check VOUT hot-swap limit at 24V and transient; external back-to-back MOSFETs
-Q_PROT,2,Output protection MOSFETs,TBD,SO-8 gull-wing,Back-to-back N-channel,TBD,SOA gate drive RDSon reverse current and hot-plug
-RS_PROT,1,ECU output current-limit shunt,TBD,2512 or larger SMD,0.1ohm provisional for 0.5A only,OPEN,Set only after measuring ECU startup and steady current
+L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,100uH preliminary; Isat >=1.5A Irms >=0.8A,DRAFT,Check ripple at VIN=30V; validate transition mode and losses
+RS_ECU,1,Inductor current sense resistor,TBD,2512 low-inductance SMD,0.15ohm preliminary for LTC3789 buck limit,DRAFT,Confirm 90mV buck and 140mV transition/boost thresholds; Kelvin route and tolerance
+U_ECU_PROT,1,Optional external ECU output latch/breaker,TBD,SOIC/MSOP gull-wing,Only if risk analysis requires latched disconnect,OPEN,First evaluate LTC3789 integrated output current loop and short-circuit behavior
+Q_PROT,2,Optional output disconnect MOSFETs,TBD,SO-8 gull-wing,Back-to-back N-channel,TBD,Only if external latched disconnect is required; verify SOA and backfeed
+RS_OUT,1,LTC3789 output average-current sense resistor,TBD,2512 low-inductance SMD,0.10ohm provisional at ILIM=50mV for 0.5A,DRAFT,Measure ECU inrush; validate current-loop stability, threshold tolerance and resistor placement
 J_ECU,1,Protected ECU output connector,TBD,SMD with mechanical anchors,24V regulated and GND; current rating TBD,OPEN,Mechanical retention pinout and harness validation
+U_IN_OV,1,Input overvoltage disconnect / surge stopper,TBD,SOIC/MSOP gull-wing,Disconnect threshold above 30V and below LTC3789 38V operating limit,OPEN,Coordinate TVS dynamic clamp, MOSFET SOA, source impedance and transient test
