@@ -105,3 +105,6 @@ A revisão `hardware/design/STATIC_INPUT_CHANNEL_PROTECTION_AND_MUX_LOGIC_REV_M.
 
 ### Adaptadores universais GS1/GS2 — revisão N
 A unidade principal será comum aos dois modelos, com chicotes adaptadores externos intercambiáveis e seleção de perfil na TFT. A revisão `hardware/design/UNIVERSAL_GS1_GS2_ADAPTER_AND_PROFILE_REV_N.md` define identificação elétrica do adaptador, intertravamento contra perfil incorreto e separação dos condutores de alimentação das entradas de medição. O mapeamento GS2 ainda precisa ser localizado/validado; nenhum pino ou valor GS2 será presumido.
+
+### Tabela de referência GS2 e conector comum — atualização
+A tabela de 50 posições fornecida pelo usuário foi transcrita em `data/reference/gs2_static_voltage_reference.csv`. A GS1 e GS2 usam o mesmo formato físico de conector, conforme confirmação do usuário; portanto o projeto passa a prever um único conjunto adaptador externo e seleção manual do perfil GS1/GS2 na TFT. A identificação resistiva automática do modelo foi retirada. A equivalência elétrica pino a pino e a correspondência da numeração GS1 A/B com GS2 1–50 ainda precisam ser conferidas antes de liberar o chicote.
