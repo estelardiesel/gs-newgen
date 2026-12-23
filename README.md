@@ -81,3 +81,6 @@ Consultar `hardware/design/ECU_24V_LTC3789_CURRENT_LIMIT_AND_MOSFET_REVIEW_REV_E
 
 ### Estágio de potência ECU — revisão F
 A arquitetura funcional, o primeiro candidato SO-8 DMT67M8LSS, o estudo de frequência inicial em 200kHz e indutor provisório de 220µH estão documentados em `hardware/design/ECU_POWER_STAGE_ARCHITECTURE_AND_MOSFET_CANDIDATE_REV_F.md`. Componentes continuam candidatos; nenhuma liberação de compra ou fabricação.
+
+### LTC3789 — pinagem e térmica Rev G
+A pinagem SSOP-28 GN foi conferida diretamente no datasheet. A Rev G registra a conectividade pino a pino, a topologia A/B/C/D e a pendência térmica do EXTVCC: `hardware/design/LTC3789_SSOP28_PIN_CONNECTIVITY_AND_THERMAL_REV_G.md`. Foi incluída na BOM uma fonte auxiliar regulada de 6,5–8V como estudo para EXTVCC; ainda sem componente selecionado.
