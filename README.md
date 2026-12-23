@@ -62,3 +62,7 @@ Repositório privado de desenvolvimento do instrumento de medição e diagnósti
 
 ## Estado atual
 O firmware de interface ainda é demonstrativo e usa valores fictícios explicitamente identificados como simulação. Ainda não há aquisição real integrada. A arquitetura dos sete ADS8688, front-ends, proteção e alimentação permanece em desenvolvimento e validação. Não conectar à ECU real antes da aprovação dos ensaios de bancada.
+
+
+## Alimentação regulada da ECU
+A entrada 24–30 V requer um ramo buck-boost independente para manter 24 V regulados no conector GS. Consultar `hardware/design/ECU_24V_BUCK_BOOST_ARCHITECTURE_REV_A.md` e `hardware/design/ECU_24V_LTC3780_SSOP24_ENGINEERING_STUDY_REV_B.md`. A BOM em `bom/POWER_STAGE_PRELIMINARY.csv` inclui componentes ainda candidatos; não liberar compra/fabricação antes de validação.
