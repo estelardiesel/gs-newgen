@@ -77,8 +77,8 @@ R_DIV_BOTTOM,32,Per-pin divider lower resistor,TBD,0805,120k 0.1%,NOT RELEASED,S
 
 PROT_IN_FAULT,32,Per-pin fail-safe input protection,TBD,SOT-23/SOIC gull-wing,Protect mux and ADC during divider open/short and unpowered instrument faults,OPEN,Must be low leakage at normal voltages and prevent back-power; no MPN until fault analysis
 
-J_ADAPTER,1,Main unit adapter interface,TBD,SMD connector with keyed cable harness,Model-specific external harness interface for GS1/GS2,OPEN,Select after physical connector sample and total pin count review
-R_ADAPTER_ID,1,Adapter model identification resistor,TBD,0805,Unique resistance code per GS1/GS2 harness,OPEN,Choose ID windows and tolerance; open/short/unknown must inhibit ECU power
-U_ADAPTER_ID,1,Adapter identification input protection,TBD,SOT-23/SOIC gull-wing,Protected 3.3V sense input,OPEN,Prevent cable fault from damaging ESP32; verify open/short detection
+J_ADAPTER,1,Common GS1/GS2 main unit adapter interface,TBD,SMD connector with mechanical anchors,Single external adapter assembly compatible with the shared GS1/GS2 connector format,OPEN,Confirm connector orientation and reconcile GS1 A/B labels with GS2 1-50 numbering before routing
+R_ADAPTER_ID,0,Adapter model identification resistor,NOT FITTED,Not populated,GS1/GS2 share same physical connector; profile selected manually,NOT REQUIRED,No reliable passive model identification from common connector
+U_ADAPTER_ID,0,Adapter identification input protection,NOT FITTED,Not populated,No adapter ID circuit in initial design,NOT REQUIRED,GS1/GS2 profile selection and confirmation performed on TFT
 K_LINE30,1,ECU line 30 power switch/protection,TBD,Power package with visible leads,24V feed to adapter line 30,OPEN,Size for measured steady and inrush current; independent from measurement mux
 K_LINE15,1,ECU line 15 power switch,TBD,Power package with visible leads,Controlled line 15 enable,OPEN,Interlock with adapter ID and input-valid; exact topology TBD
