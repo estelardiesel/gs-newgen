@@ -2,7 +2,7 @@
 
 ## 1. User-confirmed functional scope
 The device automates the existing bench procedure: connect to the external ECU connector, power the GS using the stabilized 24V source, measure static DC voltage at the mapped pins, compare with the corresponding table and identify abnormal readings. It must avoid opening the ECU to reach internal connector pins.
-The same main unit supports GS1 and GS2 using interchangeable external adapter harnesses. User confirmed selection of GS1/GS2 profile.
+The same main unit supports GS1 and GS2. User confirmed that the external connector used by GS1 and GS2 is physically the same. Therefore the preferred architecture is one common mating connector/adapter assembly, with GS1/GS2 selected in firmware. This establishes connector compatibility, but electrical pin-to-function equivalence must still be cross-checked before assuming every wire mapping is identical.
 No frequency, pulse capture, CAN protocol analysis, coil actuation, current testing of solenoids or continuity injection in this version.
 
 ## 2. System partition
@@ -13,9 +13,11 @@ A. Main unit:
 - Input protection and power sequencing.
 - 24V regulated external supply input; jack continuous maximum 30V.
 - Local offline tables for GS1 and GS2.
-B. Interchangeable adapter:
-- Model-specific mating connector(s) and pinout.
-- Individually routed measurement wires for every pin included in that model's validated pin table.
+B. Common external adapter:
+- One mating connector arrangement compatible with both GS1 and GS2, based on the user's confirmation of identical connector format.
+- Individually routed measurement wires for all 50 numbered positions shown in the GS2 table, after physical pin numbering/orientation is verified.
+- The GS1 source currently uses connector groups A/B; reconcile these labels with the common physical connector drawing before PCB/harness pin assignment.
+- Do not assume connector mechanical identity proves electrical function identity; validate pin-to-function mapping for both models.
 - Dedicated ECU reference-ground conductor(s), only where confirmed.
 - Separate power conductors for line 30 and line 15, routed independently from measurement traces.
 - Passive coded identification resistor or resistor network to identify adapter type.
@@ -23,13 +25,7 @@ B. Interchangeable adapter:
 No adapter connector pin assignment or MPN is finalized until mating connector series, gender, keying and pinout are verified from physical sample/photos/drawing.
 
 ## 3. Model identification and mismatch prevention
-Use both physical and electrical safeguards:
-1. Different keyed connectors or mechanically incompatible adapter housings for GS1 and GS2 wherever possible.
-2. Adapter ID resistor between ID and adapter return; main unit reads it through a protected 3.3V ADC/GPIO divider.
-3. Firmware requires ID and selected profile to agree. If mismatch, do not energize line 15/line 30 and do not start scan.
-4. If ID is open, short, outside window or unknown, show "ADAPTADOR NÃO IDENTIFICADO" and inhibit ECU power.
-5. Manual profile selection remains available for service/configuration only after explicit confirmation; mismatch must never be silently overridden.
-6. Define ID values only after choosing resistor values and tolerance windows; reserve a unique code for GS1, GS2, open, short and future adapters.
+Because the physical connector is the same, a passive resistor in the common adapter cannot reliably identify whether the attached ECU is GS1 or GS2. Remove automatic GS1/GS2 adapter-ID identification from the initial design. The user selects GS1 or GS2 on the TFT and confirms the selection before ECU power is enabled. Show the selected model persistently on the screen. Add a confirmation prompt: "Confirme: módulo GS1/GS2 conectado". Do not claim automatic model detection. A future identification method would require a genuinely model-specific electrical feature, not just the shared connector.
 
 ## 4. Power routing and safety
 The external stabilized 24V supply powers the ECU through dedicated line 30 and switched line 15 conductors in the adapter. These are not routed through the analog mux or ADC.
@@ -75,9 +71,7 @@ A reference voltage from a single CSV observation is not automatically an accept
 At scan start verify adapter ID, profile and power status. Show progress and sequential reading. At end show summary of pins outside approved windows and pins without validated limits.
 
 ## 8. Data sources and outstanding GS2 information
-GS1 source currently available in estelardiesel/GS-PRO-1.0:
-docs/mapeamento-pinos-externos-gs1.csv
-A GS2 mapping CSV or verified pinout was not located in the repository search performed for this revision. Do not create or infer GS2 pin labels, voltage values, connector pinout or acceptance windows. GS2 profile remains a placeholder until its source table and connector drawing are supplied/located.
+GS1 source currently available in estelardiesel/GS-PRO-1.0: docs/mapeamento-pinos-externos-gs1.csv. GS2 reference values are now supplied by the user in a 50-position table and transcribed to data/reference/gs2_static_voltage_reference.csv. The GS2 table contains voltage references only, not internal pin functions or min/max acceptance windows. Pin 16 is marked OSCILA and pins 13, 18, 41 and 48 are marked X. The image's physical orientation/numbering must be checked against the actual connector before harness routing. Reconcile GS1 A/B connector labels with the common connector arrangement.
 Also needed:
 - Physical photos/drawings of both external connectors and adapter mating parts.
 - Confirmed ground/reference pins.
@@ -105,11 +99,12 @@ Separate high-current ECU supply returns from analog measurement ground; define 
 
 ## 11. Status
 - Universal main unit for GS1 and GS2: confirmed.
-- Interchangeable model-specific external adapters: architecture selected.
+- Same physical connector format for GS1 and GS2: user-confirmed.
+- One common external adapter assembly: preferred; exact wiring pending pinout reconciliation.
 - Model selection on TFT: confirmed.
-- Passive adapter ID and mismatch interlock: proposed, recommended.
+- Automatic resistor-based adapter identification: removed because connector is common; manual profile confirmation required.
 - Static DC voltage measurement only: frozen.
 - GS1 mapping source: available in GS-PRO-1.0 CSV.
-- GS2 mapping source: not yet located; profile remains unpopulated.
+- GS2 50-position voltage reference table: transcribed from user-provided image; internal pin functions and tolerance limits remain open.
 - Connector MPNs, physical keying, channel count and exact pin assignments: open.
 - No BOM release, no schematic release, no PCB fabrication.
