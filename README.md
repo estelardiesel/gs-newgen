@@ -75,3 +75,6 @@ A proteção da entrada foi revisada para a faixa 24–30V e o controlador LTC37
 
 ### LTC3789 — MOSFETs e loop de corrente
 A revisão Rev D documenta critérios de QA–QD, MOSFETs de proteção LTC4367, filtro RF/CF do IOSENSE, limites de corrente e gates de validação: `hardware/design/ECU_24V_LTC3789_MOSFET_AND_CURRENT_LOOP_REV_D.md`. A BOM preliminar inclui RF/CF como candidatos, ainda sem liberação de compra.
+
+### LTC3789 — revisão E de corrente e MOSFETs
+Consultar `hardware/design/ECU_24V_LTC3789_CURRENT_LIMIT_AND_MOSFET_REVIEW_REV_E.md` antes de usar as revisões anteriores. A Rev E calcula a faixa de limite com tolerâncias, corrige o balanceamento RF IOSENSE+/- e identifica os MOSFETs da placa de demonstração ADI como SuperSO8/TDSON inadequados à montagem manual pretendida.
