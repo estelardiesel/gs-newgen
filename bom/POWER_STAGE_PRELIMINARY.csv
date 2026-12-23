@@ -54,3 +54,14 @@ RFBB_AUX,1,LMR51606 lower feedback resistor,TBD,0805,10.0k 1%,DRAFT,Produces 8.0
 CIN_U1,1,5V buck input capacitor,TBD,1206/1210,2.2uF X7R >=50V plus 100nF,DRAFT,Place directly at VIN/GND; verify DC-bias effective capacitance
 CBOOT_U1,1,5V buck bootstrap capacitor,TBD,0805,100nF X7R >=16V,DRAFT,Connect CB-to-SW adjacent to IC
 SUP_3V3,1,3V3 reset supervisor,TBD,SOT-23/SOIC gull-wing,Threshold about 3.0-3.1V with reset delay,OPEN,Choose exact MPN and validate ESP32 EN/reset behavior; TLV62568 DBV variant has no PG
+
+U_ADC,1,8-channel 16-bit SAR ADC,ADS8688IDBT,TSSOP-38 DBT gull-wing,5V AVDD; 3.3V IOVDD; SPI; 500kSPS aggregate,CANDIDATE,Verify analog front-end per channel; no direct 24/30V input; 1M input impedance and mux settling
+C_ADC_AVDD,1,ADC analog supply bypass,TBD,0805/1206,100nF + 1uF close to AVDD,DRAFT,Follow TI reference layout and clean analog supply
+C_ADC_IOVDD,1,ADC digital supply bypass,TBD,0805,100nF close to IOVDD,DRAFT,Return to controlled digital ground
+R_ADC_CS,1,ADC chip-select pull-up,TBD,0805,10k to 3V3,DRAFT,Keep ADC deselected during ESP32 reset
+R_ADC_SCLK,1,SPI clock damping option,TBD,0805,22-47ohm optional DNI,DRAFT,Fit only after signal-integrity measurement
+R_ADC_MOSI,1,SPI MOSI damping option,TBD,0805,22-47ohm optional DNI,DRAFT,Fit only after signal-integrity measurement
+R_IN_TOP,8,Illustrative wide-range input divider upper resistor,TBD,0805,270k 0.1%,NOT RELEASED,Only for verified 0-30V channels; include ADS8688 1M input loading in ratio
+R_IN_BOTTOM,8,Illustrative wide-range input divider lower resistor,TBD,0805,100k 0.1%,NOT RELEASED,Illustrative only; not approved for low-level ECU channels
+R_IN_SERIES,8,Analog input series protection resistor,TBD,0805,1k preliminary,DRAFT,Derive fault current, noise, settling and source loading before fit
+C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint options,DRAFT,Select cutoff after signal bandwidth and mux settling review
