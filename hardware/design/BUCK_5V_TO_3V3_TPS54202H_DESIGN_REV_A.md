@@ -46,17 +46,17 @@ A TI sugere ripple de corrente K_IND ≈ 0,3 para capacitores cerâmicos. Dimens
 Lmin = VOUT × (VINmax − VOUT) / (VINmax × K_IND × IOUT × fSW)
 Lmin ≈ 3,3 × 1,95 / (5,25 × 0,3 × 1,5 × 500k)
 Lmin ≈ 5,43 µH.
-Candidato normalizado: 6,8 µH.
-Corrente de pico aproximada no pior caso com L=6,8 µH:
-ΔIL ≈ 3,3×1,95/(5,25×6,8µH×500k) ≈ 0,371 A p-p.
-IL_peak ≈ 1,5 + 0,371/2 ≈ 1,686 A.
-Selecionar indutor com Isat ≥2,2 A e Irms ≥1,8 A, DCR baixo, blindado, footprint SMD com terminais soldáveis. Confirmar corrente de saturação na temperatura máxima.
+A tabela de aplicação da TI para 3,3 V recomenda L=10 µH, COUT nominal 44 µF, Rupper=100 kΩ, Rlower=22,1 kΩ e CFF=56 pF. Adotar 10 µH como candidato preferencial, por reduzir ripple e pico em comparação com 6,8 µH.
+Com VIN=5,25 V, VOUT=3,3 V, fSW=500 kHz e L=10 µH:
+ΔIL ≈ 3,3×1,95/(5,25×10µH×500k) ≈ 0,245 A p-p.
+IL_peak ≈ 1,5 + 0,245/2 ≈ 1,623 A.
+Selecionar indutor com Isat ≥2,2 A e Irms ≥1,8 A, DCR baixo, blindado, footprint SMD com terminais soldáveis. Confirmar corrente de saturação na temperatura máxima. 6,8 µH permanece alternativa somente após ripple e EMI serem testados.
 
 ## 6. Capacitores
 A aplicação de referência TI do TPS54202H usa 10 µF + 0,1 µF na entrada, 0,1 µF bootstrap e dois capacitores de 22 µF na saída no exemplo 5 V/2 A. Para 3,3 V/1,5 A:
 - CIN: 10 µF X7R, tensão nominal ≥10 V, mais 100 nF, próximos ao CI.
 - CBOOT: 100 nF X7R entre BOOT e SW, trilha mínima.
-- COUT: iniciar com 2 × 47 µF X7R, nominal 10 V (ou arranjo equivalente), medir/consultar capacitância efetiva após DC bias; meta ≥47 µF efetivos no rail 3V3. Reservar footprint para capacitor adicional.
+- COUT: iniciar com 2 × 47 µF X7R, nominal 10 V (ou arranjo equivalente), medir/consultar capacitância efetiva após DC bias; meta ≥44 µF efetivos no rail 3V3. Reservar footprint para capacitor adicional. A tabela TI para 3,3 V indica 44 µF e 10 µH; os 2 × 47 µF são uma escolha de margem, não uma exigência do fabricante.
 - Reservar footprints alternativos para capacitância adicional, não popular sem teste.
 - Capacitores de saída devem ficar próximos ao retorno de potência; evitar que a corrente pulsante atravesse a região de referência/AFE.
 
@@ -111,3 +111,13 @@ Fonte: datasheet TI TPS54202H, seção 8.2.3.5.2, que dimensiona COUT para degra
 | 6 | BOOT | CBOOT 100 nF entre BOOT e SW |
 
 A pinagem deve ser copiada para símbolo KiCad a partir do datasheet e verificada pelo footprint DDC real antes de atribuir pads. Não confiar em símbolo comunitário sem inspeção.
+
+
+## 12. Confronto com tabela de aplicação oficial TI
+A tabela 8-2 do datasheet TPS54202H (Rev. A, abril/2021) recomenda para 3,3 V: L=10 µH, COUT=44 µF, Rupper=100 kΩ, Rlower=22,1 kΩ e CFF=56 pF. Esta combinação passa a ser a referência preferencial de protótipo. O dimensionamento anterior de 6,8 µH foi um cálculo independente de ripple, mas não é mais a primeira escolha porque não seguia a tabela específica de aplicação do fabricante.
+O datasheet também estabelece:
+- entrada de desacoplamento cerâmica acima de 10 µF, mais 100 nF opcional;
+- CBOOT de 100 nF entre BOOT e SW;
+- pull-up de EN típico de 511 kΩ entre VIN e EN;
+- controle interno compensado, com CFF opcional para melhorar a margem de fase com capacitores cerâmicos.
+Referência: TI TPS54202H datasheet SLVSDG7A, seções 7.3.9–7.3.11 e 8.2.3.1–8.2.3.5, tabela 8-2.
