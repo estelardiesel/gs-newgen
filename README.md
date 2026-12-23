@@ -23,6 +23,8 @@ Repositório privado de desenvolvimento do instrumento de medição e diagnósti
 - A faixa de medição de 0–28/30 V dos pontos da ECU não define a faixa de entrada do jack.
 - Árvore preliminar proposta: entrada protegida → 5 V para AVDD dos ADS8688 → 3,3 V para ESP32 e lógica digital.
 - Ver hardware/design/GS_NEWGEN_POWER_TREE_AND_BUDGET_REV_A.md.
+- Ver hardware/design/INPUT_PROTECTION_24_30V_REV_A.md, hardware/design/POWER_SCHEMATIC_CONNECTIVITY_SPEC_REV_A.md e hardware/design/POWER_IC_PIN_MAP.csv.
+- BOM preliminar: bom/POWER_STAGE_PRELIMINARY.csv (itens candidatos, não liberados para compra).
 
 ## Referência de corrente da GS
 - Corrente normal de consumo do módulo GS em perfeito funcionamento informada para o projeto: aproximadamente 90–110 mA.
