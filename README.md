@@ -78,3 +78,6 @@ A revisão Rev D documenta critérios de QA–QD, MOSFETs de proteção LTC4367,
 
 ### LTC3789 — revisão E de corrente e MOSFETs
 Consultar `hardware/design/ECU_24V_LTC3789_CURRENT_LIMIT_AND_MOSFET_REVIEW_REV_E.md` antes de usar as revisões anteriores. A Rev E calcula a faixa de limite com tolerâncias, corrige o balanceamento RF IOSENSE+/- e identifica os MOSFETs da placa de demonstração ADI como SuperSO8/TDSON inadequados à montagem manual pretendida.
+
+### Estágio de potência ECU — revisão F
+A arquitetura funcional, o primeiro candidato SO-8 DMT67M8LSS, o estudo de frequência inicial em 200kHz e indutor provisório de 220µH estão documentados em `hardware/design/ECU_POWER_STAGE_ARCHITECTURE_AND_MOSFET_CANDIDATE_REV_F.md`. Componentes continuam candidatos; nenhuma liberação de compra ou fabricação.
