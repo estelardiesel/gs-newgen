@@ -92,3 +92,7 @@ Do not advertise ±mV accuracy based on ideal LSB. Define allowed error after pi
 - CD74HC4067 SOIC-24: candidate only; leakage may disqualify.
 - ADS8688: candidate only.
 - No final BOM, no schematic release, no fabrication, no ECU connection.
+
+
+## Status update
+This revision is superseded for mux and divider selection by `hardware/design/LOW_LEAKAGE_MUX_AND_HIGH_IMPEDANCE_INPUT_REV_P.md`. CD74HC4067 and the 1MΩ/120kΩ divider are no longer preferred candidates. Retain this file only as historical design review.
