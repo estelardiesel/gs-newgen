@@ -1,40 +1,61 @@
-# GS-NEWGEN — GS PRO 1.0
+# GS-NEWGEN — analisador de módulos Mercedes-Benz GS
 
-Repositório privado de desenvolvimento do analisador automático de tensões DC para módulos Mercedes-Benz GS.
+Repositório privado de desenvolvimento do instrumento de medição e diagnóstico passivo de módulos GS.
 
 ## Escopo V1
-- ESP32-WROOM-32 como controlador inicial.
-- TFT colorida de 3,5" como interface.
-- **50 entradas físicas independentes:** 46 pinos numerados (01–46) mais CH, CL, A e B.
-- Aquisição automática sequencial, um canal por vez; sem exigência de simultaneidade.
-- Medição passiva de tensão contínua (DC), faixa funcional planejada de 0 a 28 V.
-- Maioria dos sinais esperada abaixo de 5 V.
-- Alimentação da ECU em 24 V nominal, a partir de entrada externa Jack 8–30 V.
-- Linhas 30, 15 e GND conforme pinagem validada.
-- Diagnóstico automático; sem injeção de sinais, acionamento de solenoides ou comunicação CAN ativa na V1.
-- CH e CL são entradas independentes para observação passiva dos pontos identificados como comunicação; A e B também são entradas separadas.
+- Controlador ESP32-WROOM-32E.
+- TFT colorida de 3,5 polegadas, sem touch.
+- 50 pontos lógicos: 46 pontos principais + CAN-H + CAN-L + AUX_A + AUX_B.
+- Aquisição sequencial automática; não há requisito de simultaneidade entre os 50 pontos.
+- Medição passiva de tensão DC, faixa funcional planejada de 0 a 28/30 V, conforme classe de entrada.
+- Apresentação de tensão com resolução de 0,1 V.
+- Varredura completa dos 50 pontos em até 2 segundos.
+- Sete ADS8688 como arquitetura de aquisição em avaliação; 56 canais físicos, seis reservas.
+- Sem transmissão de dados, acionamento de solenoides ou comunicação CAN ativa na V1.
+- CAN-H e CAN-L observados como entradas independentes; a leitura analógica não decodifica frames CAN.
+- AUX_A e AUX_B são entradas independentes; pinagem física pendente.
 
-## Hardware já disponível
-- ESP32-WROOM-32 DevKit.
-- Adaptador de bornes MRD068A.
-- Módulo MCP2515 existente no laboratório, fora da arquitetura V1.
+## Alimentação do instrumento
+- Entrada externa por jack: tensão mínima definida de 24 V DC.
+- Tensão máxima contínua e perfil de transientes do jack: ainda precisam ser definidos antes da seleção final do conversor e das proteções.
+- A alimentação do instrumento é independente da alimentação da ECU GS.
+- A faixa de medição de 0–28/30 V dos pontos da ECU não define a faixa de entrada do jack.
+- Árvore preliminar proposta: entrada protegida → 5 V para AVDD dos ADS8688 → 3,3 V para ESP32 e lógica digital.
+- Ver hardware/design/GS_NEWGEN_POWER_TREE_AND_BUDGET_REV_A.md.
 
-## Decisões de engenharia
-- Não conectar sinais da ECU diretamente ao ESP32, MRD068A ou ADC.
-- Alimentação/terra da ECU não devem ser confundidos com entradas de sinal.
-- Proteção de sobrecorrente implementada em hardware, independente do firmware.
-- Corrente observada em bancada: aproximadamente 140 mA; limite preliminar de 200 mA depende de ensaio de partida/inrush.
-- Valores do mapa e medições de bancada são referências, não limites automáticos de aprovação. Tolerâncias precisam ser validadas.
-- A faixa 0–28 V é faixa funcional DC, não imunidade a transientes automotivos.
+## Referência de corrente da GS
+- Corrente normal de consumo do módulo GS em perfeito funcionamento informada para o projeto: aproximadamente 90–110 mA.
+- Esse valor descreve o consumo observado do módulo em sua condição de funcionamento e NÃO representa corrente disponível em pinos individuais, capacidade de alimentação de sensores ou limite de corrente para o instrumento.
+- Não usar esse valor como especificação de dimensionamento do jack ou da alimentação interna do GS-NEWGEN.
 
-## Requisito obrigatório da PCB\n- PCB final 100% SMD; componentes PTH não serão utilizados sem aprovação explícita. Ver `hardware/design/PCB_SMD_DESIGN_RULES.md`.\n\n## Requisito obrigatório da PCB\n- PCB final 100% SMD, preparada para soldagem manual. BGA/CSP/WLCSP/LGA/QFN/DFN proibidos na V1; preferir SOIC/TSSOP e passivos 0805. Ver `hardware/design/PCB_SMD_DESIGN_RULES.md` e `hardware/design/MANUAL_SMT_ASSEMBLY_PLAN.md`.\n\n## Estrutura
-- `firmware/`: firmware ESP32.
-- `hardware/kicad/`: esquemáticos e PCB.
-- `simulation/`: simulações eletrônicas.
-- `display/`: interface e configuração da TFT.
-- `docs/`: decisões e documentação.
-- `bom/`: lista de materiais.
-- `tests/`: procedimentos e resultados de bancada.
+## Regras de segurança elétrica
+- Não conectar sinais da ECU diretamente ao ESP32, ao adaptador MRD068A ou a qualquer entrada ADC sem front-end calculado e validado.
+- Proteção de sobrecorrente deve existir em hardware, independente do firmware.
+- A faixa funcional 0–28/30 V DC não representa imunidade a transientes automotivos.
+- Alimentações, terras de potência, retornos de sensores e referências analógicas devem ser tratados conforme a classe do sinal; não unir indiscriminadamente.
+- Nenhuma conexão à ECU real antes de validar alimentação, proteção, front-end e pinagem do chicote.
+
+## Requisitos obrigatórios de fabricação
+- PCB 100% SMD.
+- Preparada para soldagem manual nos primeiros protótipos.
+- Proibidos BGA, CSP, WLCSP, LGA, QFN e DFN na V1.
+- Preferir passivos 0805 e circuitos integrados SOIC/TSSOP com terminais acessíveis.
+- Ver hardware/design/PCB_SMD_DESIGN_RULES.md e hardware/design/MANUAL_SMT_ASSEMBLY_PLAN.md.
+
+## Hardware disponível / referências
+- ESP32-WROOM-32 DevKit para desenvolvimento inicial.
+- Adaptador de bornes MRD068A disponível, fora do caminho de medição protegido.
+- Módulo MCP2515 existente no laboratório, fora da arquitetura V1 (não haverá comunicação CAN ativa).
+
+## Arquitetura e documentação
+- firmware/: firmware ESP32 e interface demonstrativa.
+- hardware/design/: arquitetura elétrica e decisões de engenharia.
+- hardware/reference/: pinagem e inventários de referência.
+- hardware/kicad/: esquemáticos e PCB.
+- hardware/test/: planos e resultados de bancada.
+- simulation/: simulações eletrônicas.
+- display/: interface e configuração TFT.
+- bom/: lista de materiais.
 
 ## Estado atual
-Firmware de interface e painel web são protótipos; ainda não há aquisição real integrada. Não conectar ECU real antes da revisão e validação do front-end e da alimentação.
+O firmware de interface ainda é demonstrativo e usa valores fictícios explicitamente identificados como simulação. Ainda não há aquisição real integrada. A arquitetura dos sete ADS8688, front-ends, proteção e alimentação permanece em desenvolvimento e validação. Não conectar à ECU real antes da aprovação dos ensaios de bancada.
