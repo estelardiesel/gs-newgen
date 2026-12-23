@@ -1,3 +1,9 @@
+# REVISION STATUS — READ REV D BEFORE DESIGN OR PROCUREMENT
+
+This Rev C is retained as the first-pass electrical study only. It is superseded and supplemented by `ECU_24V_LTC3789_MOSFET_AND_CURRENT_LOOP_REV_D.md`, which corrects the IOSENSE filter/compensation requirements, clarifies the difference between inductor-current sensing and output-current regulation, and defines MOSFET leakage/SOA/layout gates. Values in this document (100µH, 0.15Ω, 0.10Ω) remain preliminary and are not released for BOM purchase or PCB fabrication.
+
+---
+
 # GS-NEWGEN — ECU 24V buck-boost design study (Rev C: LTC3789 SSOP-28)
 
 ## 1. Design direction update
