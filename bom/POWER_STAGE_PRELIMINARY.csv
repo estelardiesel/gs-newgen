@@ -21,7 +21,7 @@ RFB_U2,2,3V3 feedback divider,TBD,0805,100k/22.1k 1%,CANDIDATE,Verify output tol
 CFF_U2,1,Feed-forward capacitor,TBD,0805,56pF across upper feedback resistor,CANDIDATE,Validate loop phase margin and transient response
 SUP1,1,Power-good/reset supervisor,TBD,SOT-23/SOIC gull-wing,3V3 threshold; open-drain outputs preferred,OPEN,Select threshold delay and power-on reset behavior
 
-U_ECU,1,24V regulated ECU buck-boost controller,LTC3789EGN#PBF,SSOP-28 narrow gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify 30V continuous and input transients below 38V operating/40V abs; crossover, current loops and thermal tests
+U_ECU,1,24V regulated ECU buck-boost controller,LTC3789IGN#PBF,SSOP-28 narrow gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify 30V continuous and input transients below 38V operating/40V abs; crossover, current loops and thermal tests
 Q_ECU,4,External N-channel MOSFETs,TBD,SO-8 or gull-wing package,Voltage and current ratings TBD,OPEN,Select VDS RDSon Qg SOA and thermal performance
 L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,100uH preliminary; Isat >=1.5A Irms >=0.8A,DRAFT,Check ripple at VIN=30V; validate transition mode and losses
 RS_ECU,1,Inductor current sense resistor,TBD,2512 low-inductance SMD,0.15ohm preliminary for LTC3789 buck limit,DRAFT,Confirm 90mV buck and 140mV transition/boost thresholds; Kelvin route and tolerance
