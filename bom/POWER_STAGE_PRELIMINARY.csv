@@ -3,22 +3,22 @@ J1,1,DC input connector,TBD,SMD with mechanical anchors,24-30V DC; current ratin
 F1,1,Time-lag fuse,TBD,SMD,1.5A candidate; >=60VDC preferred,CANDIDATE,Time-current curve I2t breaking capacity inrush
 DREV,1,Series reverse-polarity Schottky,STPS5H100-Y,DPAK / TO-252,100V 5A,ALTERNATE / DNI IF LTC4367 VALIDATED,May be replaced by back-to-back MOSFET reverse protection; compare voltage drop and thermal behavior
 TVS1,1,Unidirectional TVS,SMBJ33A,SMB,33V VRWM; published VCL max 53.3V at specified pulse,NOT APPROVED AS STANDALONE CLAMP,Only optional fast-edge device after coordination; cannot alone protect LTC3789 below 40V absolute
-U1,1,Main 24-30V to 5V buck,TPS54360B,HSOIC-8 DDA with PowerPAD,5V 3A target,CANDIDATE,PowerPAD manual solder process and thermal test
-L1,1,Main buck inductor,WE 7447797820 candidate,Shielded SMD,8.2uH Isat 5.8A Irms 5.05A,CANDIDATE,Confirm availability footprint DCR and thermal curve
-D1,1,Main buck catch diode,STPS5H100-Y,DPAK / TO-252,100V 5A,CANDIDATE,Average loss and copper thermal validation
+U1,1,Main 24-30V to 5V buck,LMR50410Y5FQDBVRQ1,SOT-23-6 DBV gull-wing,Fixed 5V FPWM 2.1MHz 1A headline; <=400mA continuous target pending thermal,CANDIDATE ONLY,Check 60ns minimum on-time at 30V (79ns ideal); thermal test and VIN_PROT OV coordination; no 1A board guarantee
+L1,1,Main 5V buck inductor,TBD,Shielded SMD,4.7uH Isat>=1.5A Irms>=0.8A,DRAFT,Calculate ripple and peak current at 30V; verify DCR and thermal
+D1,0,Main 5V buck catch diode,INTEGRATED,Synchronous converter,Integrated synchronous rectification,NOT REQUIRED,LMR50410-Q1 is synchronous; no external catch diode
 CBOOT_U1,1,Bootstrap capacitor,TBD,0805,100nF X7R,CANDIDATE,Voltage rating and placement
 CIN_U1,2+,Input ceramic and bulk capacitors,TBD,1206/1210 plus bulk SMD,Voltage rating chosen after clamp test,CANDIDATE,Effective capacitance DC bias ripple current
-COUT_U1,2+,Main 5V output capacitors,TBD,1206/1210,Per TPS54360B stability design,CANDIDATE,Effective capacitance ESR ripple and compensation
-RFB_U1,2,5V feedback divider,TBD,0805,53.6k/10.2k example values only,CANDIDATE,Reference exact divider and tolerance
-COMP_U1,1 set,Compensation network,TBD,0805,13k + 6.8nF + 39pF TI example starting values,OPEN,WEBENCH/TINA loop analysis and load transient test
-RRT_U1,1,Frequency resistor,TBD,0805,162k nominal 600kHz per TI example,CANDIDATE,Confirm frequency range and exact datasheet equation
-U2,1,5V to 3V3 synchronous buck,TPS54202H,SOT-23-6 DDC,3.3V 1.5A design target,CANDIDATE,Thermal test at load and solderability
-L2,1,Secondary buck inductor,TBD,Shielded SMD,10uH Isat >=2.2A target per TI 3.3V table,CANDIDATE,DCR Irms Isat and acoustic behavior
-CIN_U2,2,Secondary buck input capacitors,TBD,0805,10uF X7R + 100nF,CANDIDATE,Effective capacitance and voltage rating
-CBOOT_U2,1,Bootstrap capacitor,TBD,0805,100nF X7R,CANDIDATE,Voltage rating and placement
-COUT_U2,2,Secondary buck output capacitors,TBD,1206/1210,2x47uF X7R 10V nominal; >=47uF effective target,CANDIDATE,DC bias effective C and transient response
-RFB_U2,2,3V3 feedback divider,TBD,0805,100k/22.1k 1%,CANDIDATE,Verify output tolerance with Vref range
-CFF_U2,1,Feed-forward capacitor,TBD,0805,56pF across upper feedback resistor,CANDIDATE,Validate loop phase margin and transient response
+COUT_U1,1+,Main 5V output capacitor,TBD,1206/1210,10uF X7R 10V or 16V,DRAFT,Verify effective capacitance under 5V bias and ripple
+RFB_U1,0,5V feedback divider,INTERNAL FIXED,Not fitted,Fixed 5V variant FB connected to VOUT,DNI,Connect FB directly to output per TI fixed-output pin instructions
+COMP_U1,0,Compensation network,INTERNAL,Not fitted,Internal compensation,DNI,LMR50410-Q1 internally compensated
+RRT_U1,0,Frequency resistor,INTERNAL FIXED,Not fitted,Fixed 2.1MHz oscillator,DNI,LMR50410-Q1 fixed frequency
+U2,1,5V to 3V3 synchronous buck,TLV62568DBVT,SOT-23-5 DBV gull-wing,Adjustable 3.3V 1A headline; <=600mA continuous target pending thermal,CANDIDATE ONLY,Check thermal and 5V input transient; no PG pin in DBV variant
+L2,1,3V3 buck inductor,TBD,Shielded SMD,2.2uH Isat>=1.3A Irms>=0.9A,DRAFT,Verify ripple peak current DCR and thermal
+CIN_U2,1,3V3 buck input capacitor,TBD,0805/1206,4.7uF X7R 10V,DRAFT,Verify effective capacitance at 5V bias
+CBOOT_U2,0,Bootstrap capacitor,INTERNAL,Not fitted,No external bootstrap capacitor in TLV62568,DNI,Not required
+COUT_U2,1,3V3 buck output capacitor,TBD,1206/1210,22uF X7R 6.3V or 10V,DRAFT,Datasheet allows 10-47uF; check effective capacitance at 3.3V bias
+RFB_U2,2,3V3 feedback divider,TBD,0805,450k/100k 1% for 3.30V nominal,DRAFT,Use VFB=0.6V equation; validate transient and feedback noise
+CFF_U2,0,Feed-forward capacitor,TBD,0805,DNI initially,OPEN,Fit only if TI design guidance and measured transient response require it
 SUP1,1,Power-good/reset supervisor,TBD,SOT-23/SOIC gull-wing,3V3 threshold; open-drain outputs preferred,OPEN,Select threshold delay and power-on reset behavior
 
 U_ECU,1,24V regulated ECU buck-boost controller,LTC3789IGN#PBF,SSOP-28 narrow gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify 30V continuous and input transients below 38V operating/40V abs; crossover, current loops and thermal tests
@@ -50,3 +50,7 @@ CBOOT_AUX,1,Bootstrap capacitor for LMR51606,TBD,0805,100nF X7R 16V or higher,DR
 COUT_AUX,1,8V_AUX output capacitor,TBD,1206/1210,22uF X7R 25V; optional second 10uF,DRAFT,Check effective capacitance at 8.1V bias and load transient
 RFBT_AUX,1,LMR51606 upper feedback resistor,TBD,0805,90.9k 1%,DRAFT,Produces 8.072V nominal with 10k lower resistor
 RFBB_AUX,1,LMR51606 lower feedback resistor,TBD,0805,10.0k 1%,DRAFT,Produces 8.072V nominal with 90.9k upper resistor
+
+CIN_U1,1,5V buck input capacitor,TBD,1206/1210,2.2uF X7R >=50V plus 100nF,DRAFT,Place directly at VIN/GND; verify DC-bias effective capacitance
+CBOOT_U1,1,5V buck bootstrap capacitor,TBD,0805,100nF X7R >=16V,DRAFT,Connect CB-to-SW adjacent to IC
+SUP_3V3,1,3V3 reset supervisor,TBD,SOT-23/SOIC gull-wing,Threshold about 3.0-3.1V with reset delay,OPEN,Choose exact MPN and validate ESP32 EN/reset behavior; TLV62568 DBV variant has no PG
