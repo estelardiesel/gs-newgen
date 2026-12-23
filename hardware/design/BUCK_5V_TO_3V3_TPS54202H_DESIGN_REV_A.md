@@ -56,7 +56,7 @@ Selecionar indutor com Isat ≥2,2 A e Irms ≥1,8 A, DCR baixo, blindado, footp
 A aplicação de referência TI do TPS54202H usa 10 µF + 0,1 µF na entrada, 0,1 µF bootstrap e dois capacitores de 22 µF na saída no exemplo 5 V/2 A. Para 3,3 V/1,5 A:
 - CIN: 10 µF X7R, tensão nominal ≥10 V, mais 100 nF, próximos ao CI.
 - CBOOT: 100 nF X7R entre BOOT e SW, trilha mínima.
-- COUT: 2 × 22 µF X7R, nominal ≥6,3 V (preferir 10 V), verificar capacitância efetiva após DC bias e estabilidade.
+- COUT: iniciar com 2 × 47 µF X7R, nominal 10 V (ou arranjo equivalente), medir/consultar capacitância efetiva após DC bias; meta ≥47 µF efetivos no rail 3V3. Reservar footprint para capacitor adicional.
 - Reservar footprints alternativos para capacitância adicional, não popular sem teste.
 - Capacitores de saída devem ficar próximos ao retorno de potência; evitar que a corrente pulsante atravesse a região de referência/AFE.
 
@@ -91,3 +91,23 @@ A 3,3 V e 1,5 A, POUT=4,95 W. Para eficiência hipotética de 90%, PIN≈5,50 W 
 
 ## Estado
 TPS54202H é candidato funcional para 3V3_SYS, não componente aprovado. A capacidade-alvo é 1,5 A; o consumo real será medido com a TFT selecionada. Indutor 6,8 µH, divisor 100 kΩ/22,1 kΩ, CIN 10 µF + 100 nF, CBOOT 100 nF e COUT 2 × 22 µF são valores preliminares baseados no datasheet TI e precisam ser validados por ensaio.
+
+
+## 10. Revisão de dimensionamento do capacitor de saída
+Para o cenário de degrau de carga de 0 a 1,5 A e limite transitório de queda de 5% em 3,3 V (ΔV=0,165 V), a estimativa TI de resposta antes de o controle reagir por dois ciclos é:
+Cmin ≈ ΔIOUT × (2/fSW) / ΔV
+Cmin ≈ 1,5 × (2/500 kHz) / 0,165 ≈ 36,4 µF efetivos.
+Assim, dois capacitores nominais de 22 µF não garantem margem após DC bias, tolerância e temperatura. Adotar como ponto inicial 2 × 47 µF X7R 10 V, com capacitância efetiva total verificada ≥47 µF a 3,3 V, ou três capacitores equivalentes. Confirmar resposta real em degrau e estabilidade; não considerar a conta simplificada como substituta da medição.
+Fonte: datasheet TI TPS54202H, seção 8.2.3.5.2, que dimensiona COUT para degrau de carga e ripple.
+
+## 11. Pinagem física confirmada — TPS54202H DDC
+| Pino | Nome | Conexão funcional |
+|---:|---|---|
+| 1 | GND | Retorno local de potência; ponto Kelvin de referência do divisor FB |
+| 2 | SW | Nó de comutação → entrada de L2 |
+| 3 | VIN | 5V_SYS; CIN local para GND |
+| 4 | FB | Ponto médio do divisor de 100 kΩ / 22,1 kΩ |
+| 5 | EN | Habilitação; pull-up de aproximadamente 511 kΩ a VIN conforme TI, podendo supervisor open-drain puxar para GND |
+| 6 | BOOT | CBOOT 100 nF entre BOOT e SW |
+
+A pinagem deve ser copiada para símbolo KiCad a partir do datasheet e verificada pelo footprint DDC real antes de atribuir pads. Não confiar em símbolo comunitário sem inspeção.
