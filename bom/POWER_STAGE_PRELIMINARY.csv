@@ -39,3 +39,7 @@ CF_IOSENSE,1,IOSENSE current-loop filter capacitor,TBD,1206/1210 or larger SMD,1
 MOSFET_REFERENCE_ONLY,0,Benchmark MOSFETs from ADI DC1757B,BSC027N04LS-G / BSC010NE2LS,SuperSO8 / PG-TDSON-8,Not for manual prototype; not for new design per Infineon,DO NOT POPULATE,Reference only; package conflicts with manual soldering preference and parts marked not for new design
 
 FREQ_ECU,1,LTC3789 switching frequency setting,TBD,0805 resistor or strap,200kHz nominal starting point; FREQ=SGND per datasheet,DRAFT,Measure actual oscillator tolerance and controller thermal behavior; compare 300/400kHz only after validation
+
+U_EXTVCC,1,Auxiliary regulated rail for LTC3789 EXTVCC,TBD,Manual-solderable SOIC/MSOP or discrete buck controller,6.5-8V regulated from VIN_PROT; current budget TBD,OPEN,Must be valid above 4.8V to bypass VIN LDO; characterize startup backfeed and fault sequencing; do not connect 24V or assume 5V adequate
+C_INTVCC,1,LTC3789 INTVCC bypass capacitor,TBD,1210 or larger SMD,4.7uF minimum low-ESR close to pin 21,DRAFT,Confirm effective capacitance under DC bias and layout return to PGND
+R_FREQ,1,LTC3789 oscillator setting,TBD,0805,0ohm strap to SGND gives nominal 200kHz; optional resistor network,DRAFT,Confirm datasheet FREQ setting and actual oscillator range on bench
