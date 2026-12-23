@@ -46,7 +46,7 @@ A 500 kHz, VOUT=5 V, VIN=30 V e L=8,2 µH:
 ΔIL ≈ VOUT × (VIN−VOUT) / (VIN × L × fSW)
 ΔIL ≈ 5 × 25 / (30 × 8,2 µH × 500 kHz) ≈ 1,016 A pico-a-pico.
 A 3 A de carga, IL_peak ≈ 3 + 1,016/2 = 3,508 A.
-O limite de corrente do CI pode alcançar aproximadamente 5,5 A típico nominal de projeto; por isso seguir a orientação conservadora TI e selecionar Isat de pelo menos 5,5 A, não apenas 3,5 A. Confirmar tolerância e curva Isat com temperatura.
+A especificação do TPS54360B informa limite mínimo de corrente de pico do indutor de 4,5 A. O pico calculado no exemplo de 3 A / 8,2 µH é aproximadamente 3,51 A, abaixo desse limite mínimo, mas a margem deve considerar tolerâncias, ripple, degraus de carga e slope compensation. Manter Isat ≥5,5 A como meta conservadora para o componente; não descrever 5,5 A como limite de corrente do CI. Confirmar as condições exatas no datasheet.
 
 ## Verificação do catch diode
 Em buck assíncrono, a corrente média aproximada no catch diode em CCM é:
