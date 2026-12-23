@@ -69,16 +69,17 @@ C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint opti
 U_CAN,0,CAN protocol interface,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No CAN transceiver or protocol decoding in initial GS-NEWGEN
 U_FREQ,0,Frequency/pulse input stage,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No frequency Hz pulse width or tachograph decoding in initial GS-NEWGEN
 
-U_MUX1,1,Static voltage channel multiplexer bank 1,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Verify input range leakage Ron and accuracy with 1M ADS8688 input; never connect raw ECU voltage
-U_MUX2,1,Static voltage channel multiplexer bank 2,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 5V supply; conditioned inputs only,CANDIDATE ONLY,Verify input range leakage Ron and accuracy with 1M ADS8688 input; never connect raw ECU voltage
+U_MUX1,1,Static voltage channel multiplexer bank 1,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Verify leakage Ron enable high-impedance behavior and analog range; never connect raw ECU voltage
+U_MUX2,1,Static voltage channel multiplexer bank 2,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Verify leakage Ron enable high-impedance behavior and analog range; never connect raw ECU voltage
+U_MUX3,1,Static voltage channel multiplexer bank 3,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Third bank gives 48 total channels; verify leakage Ron enable high-impedance behavior and analog range
 U_MUX_SEL,1,Mux bank selector,TBD,SOIC/TSSOP gull-wing,2:1 analog switch or logic selection,OPEN,Choose after mux architecture and input range validation
-R_DIV_TOP,32,Per-pin divider upper resistor,TBD,0805,1.00M 0.1%,NOT RELEASED,Static 0-30V study only; per-channel front-end before mux
-R_DIV_BOTTOM,32,Per-pin divider lower resistor,TBD,0805,120k 0.1%,NOT RELEASED,Static 0-30V study only; 3.3V mux; include ADS8688 input loading and mux leakage
+R_DIV_TOP,48,Per-pin divider upper resistor,TBD,0805,1.00M 0.1%,NOT RELEASED,Static 0-30V study only; per-channel front-end before mux
+R_DIV_BOTTOM,48,Per-pin divider lower resistor,TBD,0805,120k 0.1%,NOT RELEASED,Static 0-30V study only; 3.3V mux; include ADS8688 input loading and mux leakage
 
-PROT_IN_FAULT,32,Per-pin fail-safe input protection,TBD,SOT-23/SOIC gull-wing,Protect mux and ADC during divider open/short and unpowered instrument faults,OPEN,Must be low leakage at normal voltages and prevent back-power; no MPN until fault analysis
+PROT_IN_FAULT,48,Per-pin fail-safe input protection,TBD,SOT-23/SOIC gull-wing,Protect mux and ADC during divider open/short and unpowered instrument faults,OPEN,Must be low leakage at normal voltages and prevent back-power; no MPN until fault analysis
 
 J_ADAPTER,1,Common GS hardware adapter interface,TBD,SMD connector with mechanical anchors,One common external connector and harness for GS1 HW and GS2 HW,OPEN,Confirm physical pin numbering/orientation and reconcile legacy GS1 A/B labels with GS2 1-50 numbering before routing
 R_ADAPTER_ID,0,Adapter model identification resistor,NOT FITTED,Not populated,GS1/GS2 share same physical connector; profile selected manually,NOT REQUIRED,No reliable passive model identification from common connector
 U_ADAPTER_ID,0,Adapter identification input protection,NOT FITTED,Not populated,No adapter ID circuit in initial design,NOT REQUIRED,GS1/GS2 profile selection and confirmation performed on TFT
-K_LINE30,1,ECU line 30 power switch/protection,TBD,Power package with visible leads,24V feed to adapter line 30,OPEN,Size for measured steady and inrush current; independent from measurement mux
-K_LINE15,1,ECU line 15 power switch,TBD,Power package with visible leads,Controlled line 15 enable,OPEN,Interlock with adapter ID and input-valid; exact topology TBD
+K_LINE30,1,ECU line 30 power switch/protection,TBD,Power package with visible leads,24V feed to common GS adapter line 30,OPEN,Size for measured steady and inrush current; independent from measurement mux
+K_LINE15,1,ECU line 15 power switch,TBD,Power package with visible leads,Controlled line 15 enable,OPEN,Interlock with selected/confirmed GS hardware profile and input-valid; exact topology TBD
