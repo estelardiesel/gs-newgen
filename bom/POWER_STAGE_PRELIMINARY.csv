@@ -76,3 +76,9 @@ R_DIV_TOP,32,Per-pin divider upper resistor,TBD,0805,1.00M 0.1%,NOT RELEASED,Sta
 R_DIV_BOTTOM,32,Per-pin divider lower resistor,TBD,0805,120k 0.1%,NOT RELEASED,Static 0-30V study only; 3.3V mux; include ADS8688 input loading and mux leakage
 
 PROT_IN_FAULT,32,Per-pin fail-safe input protection,TBD,SOT-23/SOIC gull-wing,Protect mux and ADC during divider open/short and unpowered instrument faults,OPEN,Must be low leakage at normal voltages and prevent back-power; no MPN until fault analysis
+
+J_ADAPTER,1,Main unit adapter interface,TBD,SMD connector with keyed cable harness,Model-specific external harness interface for GS1/GS2,OPEN,Select after physical connector sample and total pin count review
+R_ADAPTER_ID,1,Adapter model identification resistor,TBD,0805,Unique resistance code per GS1/GS2 harness,OPEN,Choose ID windows and tolerance; open/short/unknown must inhibit ECU power
+U_ADAPTER_ID,1,Adapter identification input protection,TBD,SOT-23/SOIC gull-wing,Protected 3.3V sense input,OPEN,Prevent cable fault from damaging ESP32; verify open/short detection
+K_LINE30,1,ECU line 30 power switch/protection,TBD,Power package with visible leads,24V feed to adapter line 30,OPEN,Size for measured steady and inrush current; independent from measurement mux
+K_LINE15,1,ECU line 15 power switch,TBD,Power package with visible leads,Controlled line 15 enable,OPEN,Interlock with adapter ID and input-valid; exact topology TBD
