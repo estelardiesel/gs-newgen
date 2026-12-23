@@ -40,6 +40,13 @@ MOSFET_REFERENCE_ONLY,0,Benchmark MOSFETs from ADI DC1757B,BSC027N04LS-G / BSC01
 
 FREQ_ECU,1,LTC3789 switching frequency setting,TBD,0805 resistor or strap,200kHz nominal starting point; FREQ=SGND per datasheet,DRAFT,Measure actual oscillator tolerance and controller thermal behavior; compare 300/400kHz only after validation
 
-U_EXTVCC,1,Auxiliary regulated rail for LTC3789 EXTVCC,TBD,Manual-solderable SOIC/MSOP or discrete buck controller,6.5-8V regulated from VIN_PROT; current budget TBD,OPEN,Must be valid above 4.8V to bypass VIN LDO; characterize startup backfeed and fault sequencing; do not connect 24V or assume 5V adequate
+U_EXTVCC,1,Auxiliary regulated rail for LTC3789 EXTVCC,LMR51606XFQDBVRQ1,SOT-23-6 DBV gull-wing,8.072V nominal from 24-30V VIN_PROT; 0.6A max; 400kHz,CANDIDATE ONLY,Check 8V load budget and thermal behavior; use FPWM version; validate PGOOD and startup sequencing; no fabrication release
 C_INTVCC,1,LTC3789 INTVCC bypass capacitor,TBD,1210 or larger SMD,4.7uF minimum low-ESR close to pin 21,DRAFT,Confirm effective capacitance under DC bias and layout return to PGND
 R_FREQ,1,LTC3789 oscillator setting,TBD,0805,0ohm strap to SGND gives nominal 200kHz; optional resistor network,DRAFT,Confirm datasheet FREQ setting and actual oscillator range on bench
+
+L_AUX_EXTVCC,1,Inductor for EXTVCC buck,TBD,Shielded SMD,68uH provisional; Isat>=1.5A; Irms>=0.5A,DRAFT,Check ripple DCR core loss and TI current-limit equation
+CIN_AUX,1,Input bypass for LMR51606,TBD,1206/1210,2.2uF X7R 100V plus 100nF 100V,DRAFT,Effective capacitance and placement at VIN/GND
+CBOOT_AUX,1,Bootstrap capacitor for LMR51606,TBD,0805,100nF X7R 16V or higher,DRAFT,Place directly between CB and SW
+COUT_AUX,1,8V_AUX output capacitor,TBD,1206/1210,22uF X7R 25V; optional second 10uF,DRAFT,Check effective capacitance at 8.1V bias and load transient
+RFBT_AUX,1,LMR51606 upper feedback resistor,TBD,0805,90.9k 1%,DRAFT,Produces 8.072V nominal with 10k lower resistor
+RFBB_AUX,1,LMR51606 lower feedback resistor,TBD,0805,10.0k 1%,DRAFT,Produces 8.072V nominal with 90.9k upper resistor
