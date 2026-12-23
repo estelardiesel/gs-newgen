@@ -87,12 +87,13 @@ Pinagem conforme datasheet TI SLVSDG7A:
 
 ### Estágio de potência U2
 - L2: SW_U2 → +3V3_SYS.
-- COUT_U2: +3V3_SYS → GND; meta preliminar ≥47 µF efetivos, confirmar DC bias e transiente.
+- COUT_U2: +3V3_SYS → GND; referência TI para 3,3 V é 44 µF; meta preliminar ≥44 µF efetivos após DC bias, confirmar transiente e estabilidade.
 - RFB_TOP: +3V3_SYS → FB, 100 kΩ candidato.
 - RFB_BOTTOM: FB → GND, 22,1 kΩ candidato; cálculo nominal ~3,29 V com Vref 0,596 V.
+- CFF_U2: 56 pF em paralelo com RFB_TOP como ponto inicial da tabela TI para 3,3 V; confirmar posição e resposta transitória.
 - CBOOT_U2: BOOT → SW_U2, 100 nF.
 - CIN_U2: 10 µF X7R + 100 nF próximos ao pino VIN.
-- L2 candidato 6,8 µH, Isat ≥2,2 A, Irms ≥1,8 A, sujeito a perdas e footprint.
+- L2 candidato preferencial 10 µH conforme tabela TI para saída 3,3 V, Isat ≥2,2 A, Irms ≥1,8 A; 6,8 µH fica como alternativa após validação de ripple/EMI.
 
 ## 6. Distribuição dos rails
 ### +5V_SYS
