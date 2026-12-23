@@ -1,0 +1,51 @@
+logical_group,logical_point,connector,external_pin,internal_pin_gs,reference_voltage_v,signal_function,adc_device,adc_channel,status
+MAIN46,P01,A,A2,32,0.0,Ground reference module GS,TBD,TBD,REFERENCE_ONLY_REVIEW
+MAIN46,P02,A,A5,33,0.0,Ground reference module GS,TBD,TBD,REFERENCE_ONLY_REVIEW
+MAIN46,P03,A,A7,39,0.0,Tachograph communication via B6,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P04,A,A8,34,24.0,Line 30 module supply,TBD,TBD,EXCLUDE_FROM_ADC_PENDING
+MAIN46,P05,A,A10,24,3.3,K-line panel/EAPU,TBD,TBD,REVIEW_PROTECTION
+MAIN46,P06,A,A11,35,24.0,Line 30 module supply,TBD,TBD,EXCLUDE_FROM_ADC_PENDING
+MAIN46,P07,A,A14,36,24.0,Line 15 module supply,TBD,TBD,EXCLUDE_FROM_ADC_PENDING
+MAIN46,P08,B,B01,31,0.0,Primary shaft speed signal,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P09,B,B02,30,4.3,Y39-3 MKUE1 solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P10,B,B03,29,4.3,Y39-4 MKUE2 solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P11,B,B04,28,4.3,Y39-1 MKUB2 solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P12,B,B05,27,4.3,Y39-2 MKUB1 solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P13,B,B06,26,1.7,Tachograph communication,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P14,B,B07,25,3.4,Ground command Y39-1 and Y39-3 solenoids,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P15,B,B12,23,3.4,Ground command Y39-2 and Y39-4 solenoids,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P16,B,B16,10,5.1,Oil temperature sensor B47,TBD,TBD,REVIEW_PROTECTION
+MAIN46,P17,B,B17,09,4.6,MR2 Y32 solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P18,B,B18,08,3.4,DZ1 Hall sensor supply,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P19,B,B19,07,4.9,Split position sensor B62,TBD,TBD,REVIEW_PROTECTION
+MAIN46,P20,B,B20,06,0.0,DZ1 Hall sensor ground,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P21,B,B27,05,5.0,Gear position sensor B60,TBD,TBD,REVIEW_PROTECTION
+MAIN46,P22,B,B28,04,0.0,Oil temperature sensor ground,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P23,B,B29,03,5.1,Low/high range position sensor B63,TBD,TBD,REVIEW_PROTECTION
+MAIN46,P24,B,B30,02,0.0,Range position sensor ground,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P25,B,B31,01,0.0,Intermediate shaft speed signal B3,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P26,B,B34,20,8.1,Clutch travel sensor B2,TBD,TBD,REVIEW_PROTECTION
+MAIN46,P27,B,B35,19,3.4,Ground for even/odd gear solenoids,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P28,B,B37,17,4.5,Even gear solenoid Y36 command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P29,B,B38,16,5.0,DZVGW B3 speed sensor 5V supply,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P30,B,B42,15,4.5,Odd gear solenoid Y35 command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P31,B,B43,14,18.7,Output shaft speed signal B99,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P32,B,B44,13,4.5,MUE valve solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P33,B,B45,12,18.7,DZ1 B57 output speed Hall sensor signal,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P34,B,B46,11,4.5,MR1 Y31 solenoid command,TBD,TBD,REVIEW_SIGNAL_CLASS
+MAIN46,P35,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P36,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P37,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P38,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P39,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P40,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P41,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P42,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P43,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P44,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P45,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+MAIN46,P46,TBD,TBD,TBD,TBD,Unresolved primary point from original 46-point definition,TBD,TBD,NEEDS_SOURCE_PIN
+CAN_EXTRA,CAN_H,A,A1,37,6.0,CAN-H measured point separate from main 46,TBD,TBD,DEDICATED_EXTRA_CHANNEL
+CAN_EXTRA,CAN_L,A,A4,38,18.1,CAN-L measured point separate from main 46,TBD,TBD,DEDICATED_EXTRA_CHANNEL
+AUX_EXTRA,AUX_A,TBD,TBD,TBD,TBD,Additional independent channel A,TBD,TBD,NEEDS_PHYSICAL_PIN
+AUX_EXTRA,AUX_B,TBD,TBD,TBD,TBD,Additional independent channel B,TBD,TBD,NEEDS_PHYSICAL_PIN
