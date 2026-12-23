@@ -87,3 +87,6 @@ RFBT_MUX12V,1,12V mux rail feedback upper resistor,TBD,0805,190kΩ initial candi
 RFBB_MUX12V,1,12V mux rail feedback lower resistor,TBD,0805,10.0kΩ initial candidate,DRAFT,Verify exact regulator reference and feedback bias current
 CIN_MUX12V,1,12V mux rail input bypass,TBD,1206/1210,100V X7R + bulk as required,OPEN,Place after protected VIN transient clamp; calculate effective capacitance
 COUT_MUX12V,1,12V mux rail output capacitor,TBD,1206/1210,25V X7R,OPEN,Choose to meet exact regulator stability and transient requirements
+U_MUX1-U_MUX6,6,8-channel low-leakage analog multiplexer,ADG1208,SOIC-16 gull-wing,8:1 mux; +12V single supply; 3V logic-compatible,CANDIDATE REV Q,Verify ADG1208 Rev E single-supply leakage and exact SOIC suffix; all six share A0-A2
+U_BUF1-U_BUF3,3,Dual precision unity-gain output buffers,OPA2320AIDR,SOIC-8 gull-wing,Two buffers per package; six banks buffered,CANDIDATE REV Q,Verify pinout stability at unity gain and 3.3V rail; decouple locally
+U_12V_MUX,1,12V regulator for ADG1208 banks,LMR51606XFQDBVRQ1,SOT-23-6 gull-wing,12V output from protected 24-30V instrument input,CANDIDATE REV Q,Separate regulator instance; calculate 12V loop/inductor for actual light mux load; verify light-load mode and transients
