@@ -108,3 +108,16 @@ Separate high-current ECU supply returns from analog measurement ground; define 
 - GS2 50-position voltage reference table: transcribed from user-provided image; internal pin functions and tolerance limits remain open.
 - Connector MPNs, physical keying, channel count and exact pin assignments: open.
 - No BOM release, no schematic release, no PCB fabrication.
+
+
+## 12. User clarification — identical connectors, hardware revision is the only model difference
+The user explicitly clarified that the GS1 and GS2 connectors are exactly the same; the only difference is the GS hardware (HW) version. This supersedes earlier assumptions about model-specific adapters.
+Design consequence:
+- Use one common external connector interface and one common adapter/harness assembly for both GS hardware versions.
+- Do not create separate GS1 and GS2 mating connectors or adapter harnesses.
+- Do not use a resistor ID to identify GS1 vs GS2; the physical connector is identical and does not encode HW revision.
+- The operator selects the installed GS hardware profile (GS1 HW or GS2 HW) on the TFT. Firmware loads the corresponding voltage reference table.
+- The same physical pin positions are used by the common harness; profile-specific expected voltages and any profile-specific labels/status rules are stored in software.
+- The GS2 50-position voltage table is stored in data/reference/gs2_static_voltage_reference.csv. The GS1 source table remains docs/mapeamento-pinos-externos-gs1.csv in GS-PRO-1.0.
+- Before routing the final harness, perform a one-time reconciliation of connector numbering/orientation and the legacy GS1 A/B labels against the common physical connector drawing. This is a documentation/numbering cross-check, not a reason to create separate adapters.
+- A selected profile must be shown persistently on screen and confirmed by the operator before the scan. No automatic HW detection is claimed.
