@@ -1,0 +1,16 @@
+reference,component,pin_number,pin_name,connection,notes
+U1,TPS54360B,1,BOOT,CBOOT_U1 to SW_U1,100nF ceramic close to pins
+U1,TPS54360B,2,VIN,VIN_PROT,Local CIN to GND
+U1,TPS54360B,3,EN,EN_U1_UVLO,Set UVLO threshold and hysteresis; do not leave ambiguous
+U1,TPS54360B,4,RT/CLK,RRT_200K to GND,Nominal 500kHz with 200kΩ; verify tolerance
+U1,TPS54360B,5,FB,FB_5V,Feedback midpoint
+U1,TPS54360B,6,COMP,COMP_NETWORK,Compensation values require simulation and bench validation
+U1,TPS54360B,7,GND,GND,Power/control return
+U1,TPS54360B,8,SW,SW_U1,Switch node to catch diode cathode and L1
+U1,TPS54360B,9,PowerPAD,GND,Electrical GND connection mandatory; thermal copper and vias per TI
+U2,TPS54202H,1,GND,GND,Local power return and FB Kelvin reference
+U2,TPS54202H,2,SW,SW_U2,Switch node to L2
+U2,TPS54202H,3,VIN,5V_SYS,Local CIN to GND
+U2,TPS54202H,4,FB,FB_3V3,Feedback midpoint
+U2,TPS54202H,5,EN,EN_U2,Approx 511k pull-up to VIN per TI; supervisor open-drain may pull low
+U2,TPS54202H,6,BOOT,CBOOT_U2 to SW_U2,100nF ceramic close to pins
