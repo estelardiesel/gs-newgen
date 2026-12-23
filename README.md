@@ -1,3 +1,14 @@
+# CONTINUIDADE E ESTADO ATUAL — LEIA PRIMEIRO
+
+**Pacote de transferência para outra conta ChatGPT:** [HANDOFF_CHATGPT_PRO.md](HANDOFF_CHATGPT_PRO.md)  
+**Estado resumido:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
+
+Atenção: este README contém histórico de decisões e revisões anteriores, incluindo trechos antigos que indicam Rev P como vigente. Para retomar o projeto, use primeiro HANDOFF_CHATGPT_PRO.md e PROJECT_STATUS.md. A arquitetura de aquisição mais recente registrada é Rev Q/Q1 (ADG1208 + OPA2320 + ADS8688), ainda candidata e não validada. Não misture BOMs ou decisões de revisões antigas sem auditoria.
+
+**Estado de maturidade:** não há liberação de fabricação, compra de componentes ou conexão à ECU real. O cupom de oito canais, proteção, referência de terra, power tree e firmware de aquisição ainda precisam de validação.
+
+---
+
 # GS-NEWGEN — analisador de módulos Mercedes-Benz GS
 
 Repositório privado de desenvolvimento do instrumento de medição e diagnóstico passivo de módulos GS.
