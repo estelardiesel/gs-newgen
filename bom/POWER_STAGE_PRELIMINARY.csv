@@ -69,14 +69,14 @@ C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint opti
 U_CAN,0,CAN protocol interface,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No CAN transceiver or protocol decoding in initial GS-NEWGEN
 U_FREQ,0,Frequency/pulse input stage,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No frequency Hz pulse width or tachograph decoding in initial GS-NEWGEN
 
-U_MUX1,1,Static voltage channel multiplexer bank 1,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Verify leakage Ron enable high-impedance behavior and analog range; never connect raw ECU voltage
-U_MUX2,1,Static voltage channel multiplexer bank 2,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Verify leakage Ron enable high-impedance behavior and analog range; never connect raw ECU voltage
-U_MUX3,1,Static voltage channel multiplexer bank 3,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Third bank gives 48 total channels; verify leakage Ron enable high-impedance behavior and analog range
-U_MUX_SEL,1,Mux bank selector,TBD,SOIC/TSSOP gull-wing,2:1 analog switch or logic selection,OPEN,Choose after mux architecture and input range validation
-R_DIV_TOP,48,Per-pin divider upper resistor,TBD,0805,1.00M 0.1%,NOT RELEASED,Static 0-30V study only; per-channel front-end before mux
-R_DIV_BOTTOM,48,Per-pin divider lower resistor,TBD,0805,120k 0.1%,NOT RELEASED,Static 0-30V study only; 3.3V mux; include ADS8688 input loading and mux leakage
+U_MUX1,1,Static voltage channel multiplexer bank 1,ADG706,TSSOP-28 gull-wing,16:1 low-leakage analog multiplexer; 3.3V supply,CANDIDATE PREFERRED,Verify exact suffix full-temperature leakage supply range and common-output isolation before procurement
+U_MUX2,1,Static voltage channel multiplexer bank 2,ADG706,TSSOP-28 gull-wing,16:1 low-leakage analog multiplexer; 3.3V supply,CANDIDATE PREFERRED,Verify exact suffix full-temperature leakage supply range and common-output isolation before procurement
+U_MUX3,1,Static voltage channel multiplexer bank 3,ADG706,TSSOP-28 gull-wing,16:1 low-leakage analog multiplexer; 3.3V supply,CANDIDATE PREFERRED,Third bank gives 48 channels; verify enable high-impedance behavior and common D bus
+U_MUX_SEL,0,External mux bank selector,NOT FITTED,Not populated,Three ADG706 outputs share ADC node with only one EN active,NOT REQUIRED IF VALIDATED,Confirm disabled outputs high impedance and no crosstalk in bench test
+R_DIV_TOP,96,Per-pin upper divider resistors (2 per channel),TBD,1206,5.1MΩ 1% each; two in series per input,CANDIDATE,Provides 10.2MΩ nominal upper leg; verify voltage rating and leakage
+R_DIV_BOTTOM,96,Per-pin lower divider resistors (2 per channel),TBD,0805/1206,470kΩ 1% each; two in parallel per input,CANDIDATE,235kΩ nominal lower leg; ADC 1MΩ input loading included in scale calculation
 
-PROT_IN_FAULT,48,Per-pin fail-safe input protection,TBD,SOT-23/SOIC gull-wing,Protect mux and ADC during divider open/short and unpowered instrument faults,OPEN,Must be low leakage at normal voltages and prevent back-power; no MPN until fault analysis
+PROT_IN_FAULT,48,Per-pin fault/transient protection footprint,TBD,SOT-23/SOIC gull-wing,Coordinated low-leakage input protection,OPEN,Divider tolerates listed single resistor faults at 30V; still validate connector transients and powered-off behavior
 
 J_ADAPTER,1,Common GS hardware adapter interface,TBD,SMD connector with mechanical anchors,One common external connector and harness for GS1 HW and GS2 HW,OPEN,Confirm physical pin numbering/orientation and reconcile legacy GS1 A/B labels with GS2 1-50 numbering before routing
 R_ADAPTER_ID,0,Adapter model identification resistor,NOT FITTED,Not populated,GS1/GS2 share same physical connector; profile selected manually,NOT REQUIRED,No reliable passive model identification from common connector
