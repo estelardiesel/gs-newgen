@@ -120,3 +120,7 @@ A capacidade da placa foi dimensionada para 48 canais sequenciais: três multipl
 
 ### Aquisição analógica — revisão P (vigente)
 A revisão `hardware/design/LOW_LEAKAGE_MUX_AND_HIGH_IMPEDANCE_INPUT_REV_P.md` substitui o CD74HC4067 como candidato preferencial pelo ADG706 TSSOP-28, devido à fuga significativamente menor. O divisor foi recalculado para aproximar a impedância de entrada de um multímetro: 2×5,1MΩ em série e 2×470kΩ em paralelo por canal, considerando a entrada de 1MΩ do ADS8688. Três ADG706 oferecem 48 canais sequenciais. Tudo permanece candidato até ensaio de um canal, validação da proteção transitória e conferência de referência de terra. Esta Rev P é a referência vigente para aquisição; não liberar compra, PCB ou conexão à ECU ainda.
+
+
+### Aquisição — revisão Q (vigente para prototipagem)
+A Rev Q substitui a proposta de 3×ADG706 da Rev P: seis multiplexadores ADG1208 8:1 em SOIC-16, três buffers duplos OPA2320AIDR em SOIC-8 e um ADS8688 com seis entradas analógicas usadas. Os seis bancos compartilham A0–A2 e cada banco tem saída independente bufferizada. O divisor de cada pino é 2×5,1MΩ em série e 2×470kΩ em paralelo, com impedância de entrada calculada de aproximadamente 10,435MΩ. O ADC de 1MΩ é isolado do divisor pelo buffer. A Rev Q exige uma nova alimentação regulada de 12V para os ADG1208. Consultar `hardware/design/SIX_BANK_ADG1208_OPA2320_TEST_COUPON_REV_Q.md`. Esta é arquitetura candidata de teste, não esquema liberado. A proteção transitória e o ensaio de um banco continuam bloqueios antes de conectar à GS.
