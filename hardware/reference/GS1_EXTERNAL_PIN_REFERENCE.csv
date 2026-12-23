@@ -1,0 +1,37 @@
+connector,external_pin,internal_pin_gs,reference_voltage_v,function,mapping_source
+A,A1,37,6.0,CAN-H rede CAN com módulo FR,tabela de funções + tabela de tensões
+A,A2,32,0.0,Aterramento do módulo GS,tabela de funções + tabela de tensões
+A,A4,38,18.1,CAN-L rede CAN com módulo FR,tabela de funções + tabela de tensões
+A,A5,33,0.0,Aterramento do módulo GS,tabela de funções + tabela de tensões
+A,A7,39,0.0,Comunicação com tacógrafo via B6,tabela de funções + tabela de tensões
+A,A8,34,24.0,Alimentação do módulo GS linha 30,tabela de funções + tabela de tensões
+A,A10,24,3.3,Linha K para painel de instrumentos ou EAPU,diagrama de ligação + tabela de tensões
+A,A11,35,24.0,Alimentação do módulo GS linha 30,tabela de funções + tabela de tensões
+A,A14,36,24.0,Alimentação do módulo GS linha 15,tabela de funções + tabela de tensões
+B,B01,31,0.0,Sinal de rotação do eixo primário,tabela de funções + tabela de tensões
+B,B02,30,4.3,Comando de 24 V do solenoide Y39-3 MKUE1,tabela de funções + tabela de tensões
+B,B03,29,4.3,Comando de 24 V do solenoide Y39-4 MKUE2,tabela de funções + tabela de tensões
+B,B04,28,4.3,Comando de 24 V do solenoide Y39-1 MKUB2,tabela de funções + tabela de tensões
+B,B05,27,4.3,Comando de 24 V do solenoide Y39-2 MKUB1,tabela de funções + tabela de tensões
+B,B06,26,1.7,Comunicação de tacógrafo indicada pela ligação A7,diagrama de ligação + tabela de tensões
+B,B07,25,3.4,Comando de aterramento dos solenoides Y39-1 e Y39-3,tabela de funções + tabela de tensões
+B,B12,23,3.4,Comando de aterramento dos solenoides Y39-2 e Y39-4,tabela de funções + tabela de tensões
+B,B16,10,5.1,Sinal do sensor de temperatura do óleo B47,tabela de funções + tabela de tensões
+B,B17,09,4.6,Comando de 24 V do solenoide MR2 Y32,tabela de funções + tabela de tensões
+B,B18,08,3.4,Alimentação de 24 V do sensor Hall DZ1,tabela de funções + tabela de tensões
+B,B19,07,4.9,Sinal do sensor de posição do split B62,tabela de funções + tabela de tensões
+B,B20,06,0.0,Aterramento do sensor Hall de rotação de saída DZ1,tabela de funções + tabela de tensões
+B,B27,05,5.0,Sinal de posição de marchas B60,tabela de funções + tabela de tensões
+B,B28,04,0.0,Aterramento do sensor de temperatura do óleo,tabela de funções + tabela de tensões
+B,B29,03,5.1,Sinal de posição da caixa baixa/alta B63,tabela de funções + tabela de tensões
+B,B30,02,0.0,Aterramento do sensor de posição do range,tabela de funções + tabela de tensões
+B,B31,01,0.0,Sinal de rotação do eixo intermediário B3,tabela de funções + tabela de tensões
+B,B34,20,8.1,Sinal de curso da embreagem B2,tabela de funções + tabela de tensões
+B,B35,19,3.4,Aterramento dos solenoides de marchas pares e ímpares,tabela de funções + tabela de tensões
+B,B37,17,4.5,Comando de 24 V do solenoide de marchas pares Y36,tabela de funções + tabela de tensões
+B,B38,16,5.0,Alimentação de 5 V do sensor de rotação DZVGW B3,tabela de funções + tabela de tensões
+B,B42,15,4.5,Comando de 24 V do solenoide de marchas ímpares Y35,tabela de funções + tabela de tensões
+B,B43,14,18.7,Sinal de rotação do eixo de saída B99,tabela de funções + tabela de tensões
+B,B44,13,4.5,Comando de 24 V do solenoide da válvula MUE,tabela de funções + tabela de tensões
+B,B45,12,18.7,Sinal do sensor Hall de rotação de saída DZ1 B57,tabela de funções + tabela de tensões
+B,B46,11,4.5,Comando de 24 V do solenoide MR1 Y31,tabela de funções + tabela de tensões
