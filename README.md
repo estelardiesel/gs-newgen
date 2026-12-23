@@ -93,3 +93,6 @@ A revisão `hardware/design/LOGIC_POWER_RAILS_5V_3V3_REV_I.md` substitui os conv
 
 ### Aquisição analógica — revisão J
 A arquitetura de aquisição ADS8688 + ESP32 por SPI, com 8 canais multiplexados, alimentação analógica de 5V e I/O de 3,3V, está documentada em `hardware/design/ANALOG_ACQUISITION_ADS8688_ESP32_TFT_REV_J.md`. A rede de entrada permanece aberta até importar a tabela verificada de tensões dos pinos GS1/GS2. O ADC nunca receberá diretamente 24/30V; o divisor 270k/100k está registrado apenas como estudo para canais comprovadamente 0–30V.
+
+### Classificação dos sinais GS1 — revisão K
+A revisão `hardware/design/GS1_SIGNAL_CLASSIFICATION_AND_ANALOG_FRONT_END_REV_K.md` cruza o mapeamento GS1 do GS-PRO-1.0 e separa entradas DC, pulsos/frequência, CAN, aterramentos e comandos de solenoides. O divisor 1MΩ/330kΩ é apenas estudo para DC até 30V, considerando a impedância de 1MΩ do ADS8688. CAN e sinais de rotação não serão tratados como entradas ADC genéricas.
