@@ -108,3 +108,6 @@ A unidade principal será comum aos dois modelos, com chicotes adaptadores exter
 
 ### Tabela de referência GS2 e conector comum — atualização
 A tabela de 50 posições fornecida pelo usuário foi transcrita em `data/reference/gs2_static_voltage_reference.csv`. A GS1 e GS2 usam o mesmo formato físico de conector, conforme confirmação do usuário; portanto o projeto passa a prever um único conjunto adaptador externo e seleção manual do perfil GS1/GS2 na TFT. A identificação resistiva automática do modelo foi retirada. A equivalência elétrica pino a pino e a correspondência da numeração GS1 A/B com GS2 1–50 ainda precisam ser conferidas antes de liberar o chicote.
+
+### Esclarecimento de hardware GS1/GS2
+Conforme confirmação do usuário, os conectores GS1 e GS2 são exatamente iguais; a única diferença entre as versões é o HW do módulo GS. O GS-NEWGEN utilizará um único conector e um único chicote/adaptador para ambas. A seleção GS1 HW/GS2 HW será feita na TFT e carregará a respectiva tabela de tensões. Não haverá identificação resistiva nem adaptadores distintos. A conferência de orientação/numeração entre a documentação antiga GS1 (A/B) e a tabela GS2 (1–50) permanece como validação documental antes do desenho final do chicote.
