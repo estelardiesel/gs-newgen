@@ -1,13 +1,13 @@
 # GS-NEWGEN — ECU 24V buck-boost design study (Rev C: LTC3789 SSOP-28)
 
 ## 1. Design direction update
-The LTC3789EGN#PBF is now the preferred controller candidate over LTC3780 for this 24V ECU rail.
+The LTC3789IGN#PBF is now the preferred controller candidate over LTC3780 for this 24V ECU rail.
 Reasons:
 - LTC3789 operates from 4V to 38V and has 40V absolute maximum VIN; LTC3780 is 4V to 36V and 36V absolute maximum.
 - LTC3789 regulates VOUT 0.8V to 38V; 24V is comfortably within its range.
 - LTC3789 is available in 28-lead narrow SSOP (GN package), with gull-wing leads and no exposed thermal pad; θJA listed as 80°C/W.
 - It integrates an input/output average-current regulation loop using IOSENSE pins and a selectable 50mV / 100mV / 140mV threshold via ILIM. This may allow the fixed ECU output-current limit to be implemented in the converter itself, avoiding a separate output eFuse if the complete protection behavior is validated.
-- The 28-lead QFN version is explicitly excluded. Use only LTC3789EGN#PBF or LTC3789IGN#PBF SSOP-28; both temperature ranges need checking. EGN is listed −40°C to 125°C in datasheet order table, but note the guaranteed temperature grade wording in datasheet note 2; use the I-grade if full industrial temperature guarantee is required.
+- The 28-lead QFN version is explicitly excluded. Use only LTC3789IGN#PBF SSOP-28; both temperature ranges need checking. The I-grade is preferred because the datasheet guarantees specifications over the full −40°C to 125°C range; E-grade has narrower guaranteed performance.
 Official sources:
 https://www.analog.com/media/en/technical-documentation/data-sheets/3789fc.pdf
 https://www.analog.com/en/products/ltc3789.html
