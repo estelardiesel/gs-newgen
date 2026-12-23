@@ -1,3 +1,9 @@
+# STATUS UPDATE — LTC3780 superseded as primary candidate
+
+This Rev B study is retained for comparison only. The preferred controller candidate is now LTC3789EGN#PBF in narrow SSOP-28, documented in `ECU_24V_LTC3789_SSOP28_ENGINEERING_STUDY_REV_C.md`. The LTC3789 offers 4–38V operating input, 40V absolute maximum, and an integrated programmable average output-current regulation loop. The input transient-protection requirement remains a hard design gate. Do not use this Rev B document as the current BOM/design baseline.
+
+---
+
 # GS-NEWGEN — LTC3780 24V ECU rail engineering study (Rev B)
 
 ## 1. Candidate and package
