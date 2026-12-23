@@ -25,7 +25,7 @@ struct AdcChannelAddress {
   uint8_t channel;
 };
 
-inline AdcChannelAddress mapInputToAdc(uint8_t logicalIndex) {
+inline constexpr AdcChannelAddress mapInputToAdc(uint8_t logicalIndex) {
   return {
     static_cast<uint8_t>(logicalIndex / ADS8688_CHANNELS_PER_DEVICE),
     static_cast<uint8_t>(logicalIndex % ADS8688_CHANNELS_PER_DEVICE)
