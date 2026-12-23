@@ -96,3 +96,6 @@ A arquitetura de aquisição ADS8688 + ESP32 por SPI, com 8 canais multiplexados
 
 ### Classificação dos sinais GS1 — revisão K
 A revisão `hardware/design/GS1_SIGNAL_CLASSIFICATION_AND_ANALOG_FRONT_END_REV_K.md` cruza o mapeamento GS1 do GS-PRO-1.0 e separa entradas DC, pulsos/frequência, CAN, aterramentos e comandos de solenoides. O divisor 1MΩ/330kΩ é apenas estudo para DC até 30V, considerando a impedância de 1MΩ do ADS8688. CAN e sinais de rotação não serão tratados como entradas ADC genéricas.
+
+### Aquisição exclusivamente estática — revisão L
+Escopo confirmado: medir somente níveis de tensão DC nos pinos. Sem frequência/pulsos, decodificação CAN, acionamento de bobinas ou teste de continuidade nesta versão. Arquitetura de varredura sequencial por multiplexadores e ADS8688 documentada em `hardware/design/STATIC_VOLTAGE_ONLY_ACQUISITION_ARCHITECTURE_REV_L.md`. Interfaces CAN e frequência marcadas como não instaladas na BOM.
