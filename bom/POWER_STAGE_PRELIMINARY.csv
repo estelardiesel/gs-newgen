@@ -4,14 +4,14 @@ F1,1,Time-lag fuse,TBD,SMD,1.5A candidate; >=60VDC preferred,CANDIDATE,Time-curr
 DREV,1,Series reverse-polarity Schottky,STPS5H100-Y,DPAK / TO-252,100V 5A,CANDIDATE,Vf at load thermal derating leakage
 TVS1,1,Unidirectional TVS,SMBJ33A,SMB,33V VRWM 600W nominal pulse,CANDIDATE,Clamp coordination at U1 VIN and transient energy
 U1,1,Main 24-30V to 5V buck,TPS54360B,HSOIC-8 DDA with PowerPAD,5V 3A target,CANDIDATE,PowerPAD manual solder process and thermal test
-L1,1,Main buck inductor,TBD,Shielded SMD,8.2uH Isat target >=5.5A,CANDIDATE,DCR Irms Isat temperature curve
+L1,1,Main buck inductor,WE 7447797820 candidate,Shielded SMD,8.2uH Isat 5.8A Irms 5.05A,CANDIDATE,Confirm availability footprint DCR and thermal curve
 D1,1,Main buck catch diode,STPS5H100-Y,DPAK / TO-252,100V 5A,CANDIDATE,Average loss and copper thermal validation
 CBOOT_U1,1,Bootstrap capacitor,TBD,0805,100nF X7R,CANDIDATE,Voltage rating and placement
 CIN_U1,2+,Input ceramic and bulk capacitors,TBD,1206/1210 plus bulk SMD,Voltage rating chosen after clamp test,CANDIDATE,Effective capacitance DC bias ripple current
 COUT_U1,2+,Main 5V output capacitors,TBD,1206/1210,Per TPS54360B stability design,CANDIDATE,Effective capacitance ESR ripple and compensation
 RFB_U1,2,5V feedback divider,TBD,0805,53.6k/10.2k example values only,CANDIDATE,Reference exact divider and tolerance
-COMP_U1,1 set,Compensation network,TBD,0805,Not selected,OPEN,WEBENCH/TINA loop analysis and load transient test
-RRT_U1,1,Frequency resistor,TBD,0805,200k nominal 500kHz,CANDIDATE,Confirm frequency range and exact datasheet equation
+COMP_U1,1 set,Compensation network,TBD,0805,13k + 6.8nF + 39pF TI example starting values,OPEN,WEBENCH/TINA loop analysis and load transient test
+RRT_U1,1,Frequency resistor,TBD,0805,162k nominal 600kHz per TI example,CANDIDATE,Confirm frequency range and exact datasheet equation
 U2,1,5V to 3V3 synchronous buck,TPS54202H,SOT-23-6 DDC,3.3V 1.5A design target,CANDIDATE,Thermal test at load and solderability
 L2,1,Secondary buck inductor,TBD,Shielded SMD,10uH Isat >=2.2A target per TI 3.3V table,CANDIDATE,DCR Irms Isat and acoustic behavior
 CIN_U2,2,Secondary buck input capacitors,TBD,0805,10uF X7R + 100nF,CANDIDATE,Effective capacitance and voltage rating
