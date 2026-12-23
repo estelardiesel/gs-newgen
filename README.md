@@ -87,3 +87,6 @@ A pinagem SSOP-28 GN foi conferida diretamente no datasheet. A Rev G registra a 
 
 ### Alimentação auxiliar EXTVCC — revisão H
 A fonte auxiliar de 8,072V para o LTC3789 está estudada em `hardware/design/EXTVCC_8V_AUXILIARY_SUPPLY_LMR51606_REV_H.md`. Candidato: LMR51606XFQDBVRQ1, SOT-23-6 gull-wing, sem pad térmico inferior. A BOM inclui indutor e passivos provisórios; o circuito depende de validação térmica, carga EXTVCC, PGOOD e sequência de partida.
+
+### Alimentação lógica 5V/3V3 — revisão I
+A revisão `hardware/design/LOGIC_POWER_RAILS_5V_3V3_REV_I.md` substitui os conversores com PowerPAD/THN por candidatos de terminais laterais: LMR50410Y5FQDBVRQ1 (5V) e TLV62568DBVT (3V3). Ambos permanecem candidatos até validação térmica e medição do consumo real do ESP32, TFT, ADC e periféricos. A BOM preliminar foi atualizada; não há liberação de compra ou fabricação.
