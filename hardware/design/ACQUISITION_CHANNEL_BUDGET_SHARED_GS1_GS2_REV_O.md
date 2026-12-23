@@ -90,3 +90,7 @@ Scan is sequential, not simultaneous. The display should indicate progress, e.g.
 - 1MΩ/120kΩ divider: study only, not released.
 - Final connector crosswalk, reference ground, protection network and acceptance bands remain open.
 - No fabrication release.
+
+
+## Status update
+The channel-count architecture remains valid, but the mux and per-channel divider candidates are superseded by `hardware/design/LOW_LEAKAGE_MUX_AND_HIGH_IMPEDANCE_INPUT_REV_P.md` (ADG706 and high-impedance fault-tolerant divider).
