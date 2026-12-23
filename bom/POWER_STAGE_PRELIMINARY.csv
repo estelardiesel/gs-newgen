@@ -61,7 +61,10 @@ C_ADC_IOVDD,1,ADC digital supply bypass,TBD,0805,100nF close to IOVDD,DRAFT,Retu
 R_ADC_CS,1,ADC chip-select pull-up,TBD,0805,10k to 3V3,DRAFT,Keep ADC deselected during ESP32 reset
 R_ADC_SCLK,1,SPI clock damping option,TBD,0805,22-47ohm optional DNI,DRAFT,Fit only after signal-integrity measurement
 R_ADC_MOSI,1,SPI MOSI damping option,TBD,0805,22-47ohm optional DNI,DRAFT,Fit only after signal-integrity measurement
-R_IN_TOP,8,Illustrative wide-range input divider upper resistor,TBD,0805,270k 0.1%,NOT RELEASED,Only for verified 0-30V channels; include ADS8688 1M input loading in ratio
-R_IN_BOTTOM,8,Illustrative wide-range input divider lower resistor,TBD,0805,100k 0.1%,NOT RELEASED,Illustrative only; not approved for low-level ECU channels
+R_IN_TOP,8,Illustrative wide-range input divider upper resistor,TBD,0805,1.00M 0.1%,NOT RELEASED,Study only for verified 0-30V DC channels; include ADS8688 1M input loading; check source impedance and resistor fault behavior
+R_IN_BOTTOM,8,Illustrative wide-range input divider lower resistor,TBD,0805,330k 0.1%,NOT RELEASED,Study only; loaded ratio with ADC 1M input gives about 0.1988; not for CAN/pulse/high-Z sensor without review
 R_IN_SERIES,8,Analog input series protection resistor,TBD,0805,1k preliminary,DRAFT,Derive fault current, noise, settling and source loading before fit
 C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint options,DRAFT,Select cutoff after signal bandwidth and mux settling review
+
+U_CAN,1,Protected CAN interface,TBD,SOIC/TSSOP gull-wing preferred,Dedicated CAN transceiver matched to verified GS1 bus and logic levels,OPEN,Resolve A1/A4 pin mapping and measured voltage reference before selecting; no direct ADC connection
+U_FREQ,1,Protected pulse/frequency input stage,TBD,SOIC/SOT-23 gull-wing,Comparator or Schmitt trigger with input divider and hysteresis,OPEN,Select after pulse amplitude frequency and polarity are measured; timer capture on ESP32
