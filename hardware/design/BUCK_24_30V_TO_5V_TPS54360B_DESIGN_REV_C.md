@@ -102,3 +102,10 @@ Power-good externo ou monitor de 5 V → supervisor/ESP32.
 
 ## Estado
 TPS54360B + L1 8,2 µH + STPS5H100-Y formam uma solução candidata de protótipo, não uma BOM liberada. O catch diode foi explicitamente incluído nesta revisão para evitar confusão com a proteção de polaridade da entrada. A rede de compensação, CIN, COUT efetivo, TVS e térmica devem ser validados antes da fabricação da placa principal.
+
+
+## Correction based on the exact TI reference design
+The TI TPS54360B datasheet Figure 32 / Section 8.2 uses 600 kHz, RT=162 kΩ, L=8.2 µH, COUT=2×47 µF, RFB=53.6 kΩ/10.2 kΩ, CBOOT=100 nF, COMP network 13.0 kΩ + 6.8 nF and 39 pF, and catch diode B560C. The frequency calculation in the datasheet gives RT≈161 kΩ for 600 kHz.
+For this project, use RT=162 kΩ and 600 kHz as the first reference point. Keep the 8.2 µH inductor candidate. At our maximum continuous VIN=30 V, 5 V output and 600 kHz, ripple is approximately 0.847 A p-p and peak current at 3 A load approximately 3.424 A. Select Isat ≥5.5 A as conservative target, preferably the TI example inductor WE 7447797820 (Isat 5.8 A, Irms 5.05 A), subject to availability and footprint.
+Use TI example COMP values only as initial population candidates, not final values: 13.0 kΩ, 6.8 nF and 39 pF. Validate loop response with actual VIN range, output capacitor effective value, load and PCB parasitics. The TI datasheet itself requires application validation.
+Source: TI TPS54360B datasheet ZHCSJ43, Figure 32 and Sections 8.2.2.2–8.2.2.5.
