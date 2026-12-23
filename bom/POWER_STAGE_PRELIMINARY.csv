@@ -69,8 +69,10 @@ C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint opti
 U_CAN,0,CAN protocol interface,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No CAN transceiver or protocol decoding in initial GS-NEWGEN
 U_FREQ,0,Frequency/pulse input stage,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No frequency Hz pulse width or tachograph decoding in initial GS-NEWGEN
 
-U_MUX1,1,Static voltage channel multiplexer bank 1,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 5V supply; conditioned inputs only,CANDIDATE ONLY,Verify input range leakage Ron and accuracy with 1M ADS8688 input; never connect raw ECU voltage
+U_MUX1,1,Static voltage channel multiplexer bank 1,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 3.3V supply; conditioned inputs only,CANDIDATE ONLY,Verify input range leakage Ron and accuracy with 1M ADS8688 input; never connect raw ECU voltage
 U_MUX2,1,Static voltage channel multiplexer bank 2,CD74HC4067M96,SOIC-24 gull-wing,16:1 analog multiplexer; 5V supply; conditioned inputs only,CANDIDATE ONLY,Verify input range leakage Ron and accuracy with 1M ADS8688 input; never connect raw ECU voltage
 U_MUX_SEL,1,Mux bank selector,TBD,SOIC/TSSOP gull-wing,2:1 analog switch or logic selection,OPEN,Choose after mux architecture and input range validation
 R_DIV_TOP,32,Per-pin divider upper resistor,TBD,0805,1.00M 0.1%,NOT RELEASED,Static 0-30V study only; per-channel front-end before mux
-R_DIV_BOTTOM,32,Per-pin divider lower resistor,TBD,0805,180k 0.1%,NOT RELEASED,Static 0-30V study only; include ADS8688 input loading and mux leakage
+R_DIV_BOTTOM,32,Per-pin divider lower resistor,TBD,0805,120k 0.1%,NOT RELEASED,Static 0-30V study only; 3.3V mux; include ADS8688 input loading and mux leakage
+
+PROT_IN_FAULT,32,Per-pin fail-safe input protection,TBD,SOT-23/SOIC gull-wing,Protect mux and ADC during divider open/short and unpowered instrument faults,OPEN,Must be low leakage at normal voltages and prevent back-power; no MPN until fault analysis
