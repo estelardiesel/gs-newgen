@@ -19,9 +19,12 @@ Define an explicit driver state model for the ADS8688 conversion pipeline before
 6. Set `pendingSampleChannel = pendingChannel` and update `pendingChannel` to the next scheduled input only after successful frame completion.
 7. After reset or any configuration change, execute the datasheet-required pipeline priming/discard sequence and mark the first uncertain result invalid.
 
+## Multi-device SPI topology
+For seven devices, do not tie all SDO pins directly to a shared MISO node. The preferred hardware concept uses a CS decoder, buffered SCLK/SDI fan-out, and an 8:1 mux selecting one independent SDO line. This follows the TI guidance that an unbuffered star is limited to four devices. See hardware/design/ADS8688_SEVEN_DEVICE_SPI_INTERCONNECT_REV_B.md.
+
 ## Required safeguards
 - One active-low CS at a time.
-- For the seven-device design, disable the 74HC138 before changing its address lines, then enable it only after address settling.
+- For the seven-device design, disable the CS decoder before changing address lines; update the 8:1 SDO mux to the same ADC; then enable only the selected CS after settling.
 - A failed/timeout frame invalidates the affected sample and does not advance the channel association as if successful.
 - No stale reading may be shown as a fresh measurement.
 - Keep SPI frame construction, channel selection, and raw result association unit-testable without ESP32 hardware.
