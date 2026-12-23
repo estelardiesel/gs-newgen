@@ -101,3 +101,7 @@ All components remain SMD and hand-solderable.
 - ADC 1MΩ loading included in calculations.
 - Ground reference, transient protection, exact footprints, tolerance corner simulation and one-channel bench test remain open.
 - No schematic or PCB fabrication release.
+
+
+## Status update — superseded by Rev Q
+The 3×ADG706 16:1 bank proposal is superseded. A buffer after each 16:1 mux output does not eliminate leakage currents from the 15 inactive source channels into the selected source. Rev Q reduces the number of inactive channels per bank by using six ADG1208 8:1 devices, six independent output buffers and six ADS8688 inputs. Rev Q also removes the ADS8688 1MΩ loading from the divider calculation because each divider is isolated by the mux and buffer. See `hardware/design/SIX_BANK_ADG1208_OPA2320_TEST_COUPON_REV_Q.md`.
