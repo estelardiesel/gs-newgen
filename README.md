@@ -2,18 +2,21 @@
 
 Repositório privado de desenvolvimento do instrumento de medição e diagnóstico passivo de módulos GS.
 
-## Escopo V1
-- Controlador ESP32-WROOM-32E.
-- TFT colorida de 3,5 polegadas, sem touch.
-- 50 pontos lógicos: 46 pontos principais + CAN-H + CAN-L + AUX_A + AUX_B.
-- Aquisição sequencial automática; não há requisito de simultaneidade entre os 50 pontos.
-- Medição passiva de tensão DC, faixa funcional planejada de 0 a 28/30 V, conforme classe de entrada.
-- Apresentação de tensão com resolução de 0,1 V.
-- Varredura completa dos 50 pontos em até 2 segundos.
-- Sete ADS8688 como arquitetura de aquisição em avaliação; 56 canais físicos, seis reservas.
-- Sem transmissão de dados, acionamento de solenoides ou comunicação CAN ativa na V1.
-- CAN-H e CAN-L observados como entradas independentes; a leitura analógica não decodifica frames CAN.
-- AUX_A e AUX_B são entradas independentes; pinagem física pendente.
+## Escopo V1 — arquitetura vigente (Rev P)
+- Uma unidade principal e um único chicote/conjunto de conectores para GS1 HW e GS2 HW; o usuário confirmou que os conectores são exatamente iguais e que só muda o hardware do módulo.
+- Seleção manual do perfil GS1 HW ou GS2 HW na TFT; não há identificação automática do hardware.
+- Medição exclusivamente de tensões DC estáticas nos pinos externos, reproduzindo a rotina atual de multímetro sem abrir o módulo.
+- GS2: 50 posições físicas, 4 marcadas X e não medidas, 45 referências numéricas e pino 16 marcado OSCILA; 46 posições observadas.
+- GS1: 35 registros mapeados na fonte atual.
+- Capacidade prevista: 48 canais sequenciais (3 multiplexadores 16:1) e um ADC ADS8688 candidato.
+- Multiplexador preferencial em estudo: ADG706 TSSOP-28, baixa fuga; CD74HC4067 deixa de ser preferencial por fuga de canal.
+- Front-end de alta impedância em estudo: 2×5,1MΩ em série e 2×470kΩ em paralelo por canal, com carga de entrada de 1MΩ do ADS8688 incluída no cálculo.
+- Resolução de apresentação planejada: 0,1V; tolerâncias de aprovação serão estabelecidas por comparação com multímetro e módulos conhecidos.
+- Sem frequência, captura de pulsos, análise de protocolo CAN, acionamento de solenoides ou injeção de corrente.
+- Firmware e tabelas funcionam totalmente offline.
+- Nenhuma conexão à ECU real antes da validação da alimentação, proteção, referência de terra, front-end e chicote.
+
+Documentação vigente de aquisição: `hardware/design/LOW_LEAKAGE_MUX_AND_HIGH_IMPEDANCE_INPUT_REV_P.md`. Essa revisão prevalece sobre as propostas antigas de multiplexador/divisor nas revisões M e O.
 
 ## Alimentação do instrumento
 - Fonte externa: fonte DC estabilizada nominal de 24 V.
@@ -114,3 +117,6 @@ Conforme confirmação do usuário, os conectores GS1 e GS2 são exatamente igua
 
 ### Dimensionamento da aquisição — revisão O
 A capacidade da placa foi dimensionada para 48 canais sequenciais: três multiplexadores 16:1 e um ADC candidato. A tabela GS2 tem 50 posições, sendo 4 marcadas X, 45 com valores numéricos e 1 oscilante (pino 16), resultando em 46 posições de observação. A tabela GS1 atualmente contém 35 registros mapeados. Os dois perfis usam o mesmo conjunto de conectores/chicote; a seleção GS1 HW/GS2 HW é manual na TFT. Ver `hardware/design/ACQUISITION_CHANNEL_BUDGET_SHARED_GS1_GS2_REV_O.md`. Muxes, divisores e proteções permanecem candidatos até validação de bancada.
+
+### Aquisição analógica — revisão P (vigente)
+A revisão `hardware/design/LOW_LEAKAGE_MUX_AND_HIGH_IMPEDANCE_INPUT_REV_P.md` substitui o CD74HC4067 como candidato preferencial pelo ADG706 TSSOP-28, devido à fuga significativamente menor. O divisor foi recalculado para aproximar a impedância de entrada de um multímetro: 2×5,1MΩ em série e 2×470kΩ em paralelo por canal, considerando a entrada de 1MΩ do ADS8688. Três ADG706 oferecem 48 canais sequenciais. Tudo permanece candidato até ensaio de um canal, validação da proteção transitória e conferência de referência de terra. Esta Rev P é a referência vigente para aquisição; não liberar compra, PCB ou conexão à ECU ainda.
