@@ -32,3 +32,7 @@ Não selecionar reguladores finais até levantar o consumo máximo dos sete ADS8
 
 ## Estado
 A topologia buck-boost para o ramo ECU é uma exigência arquitetural. Nenhum conversor específico, BOM ou PCB foi aprovado ainda.
+
+
+## Registro detalhado da arquitetura
+Consultar `ECU_24V_BUCK_BOOST_ARCHITECTURE_REV_A.md` para a arquitetura corrigida, requisitos, avaliação de controlador em SSOP-24, proteção eletrônica de saída e plano de validação. A alimentação 24V_ECU_REG é um ramo independente dos rails 5 V e 3,3 V.
