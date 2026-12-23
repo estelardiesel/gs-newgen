@@ -69,17 +69,26 @@ C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint opti
 U_CAN,0,CAN protocol interface,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No CAN transceiver or protocol decoding in initial GS-NEWGEN
 U_FREQ,0,Frequency/pulse input stage,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No frequency Hz pulse width or tachograph decoding in initial GS-NEWGEN
 
-U_MUX1,1,Static voltage channel multiplexer bank 1,ADG706,TSSOP-28 gull-wing,16:1 low-leakage analog multiplexer; 3.3V supply,CANDIDATE PREFERRED,Verify exact suffix full-temperature leakage supply range and common-output isolation before procurement
-U_MUX2,1,Static voltage channel multiplexer bank 2,ADG706,TSSOP-28 gull-wing,16:1 low-leakage analog multiplexer; 3.3V supply,CANDIDATE PREFERRED,Verify exact suffix full-temperature leakage supply range and common-output isolation before procurement
-U_MUX3,1,Static voltage channel multiplexer bank 3,ADG706,TSSOP-28 gull-wing,16:1 low-leakage analog multiplexer; 3.3V supply,CANDIDATE PREFERRED,Third bank gives 48 channels; verify enable high-impedance behavior and common D bus
-U_MUX_SEL,0,External mux bank selector,NOT FITTED,Not populated,Three ADG706 outputs share ADC node with only one EN active,NOT REQUIRED IF VALIDATED,Confirm disabled outputs high impedance and no crosstalk in bench test
-R_DIV_TOP,96,Per-pin upper divider resistors (2 per channel),TBD,1206,5.1MΩ 1% each; two in series per input,CANDIDATE,Provides 10.2MΩ nominal upper leg; verify voltage rating and leakage
-R_DIV_BOTTOM,96,Per-pin lower divider resistors (2 per channel),TBD,0805/1206,470kΩ 1% each; two in parallel per input,CANDIDATE,235kΩ nominal lower leg; ADC 1MΩ input loading included in scale calculation
+U_MUX1,1,8-channel low-leakage analog multiplexer bank 1,ADG1208,SOIC-16 gull-wing,8:1 mux; 12V single supply; 3V logic inputs,CANDIDATE REV Q,Verify exact SOIC ordering code and leakage at temperature; 6 banks total
+U_MUX2,1,8-channel low-leakage analog multiplexer bank 2,ADG1208,SOIC-16 gull-wing,8:1 mux; 12V single supply; 3V logic inputs,CANDIDATE REV Q,Verify exact SOIC ordering code and leakage at temperature; 6 banks total
+U_MUX3,1,8-channel low-leakage analog multiplexer bank 3,ADG1208,SOIC-16 gull-wing,8:1 mux; 12V single supply; 3V logic inputs,CANDIDATE REV Q,Verify exact SOIC ordering code and leakage at temperature; 6 banks total
+U_MUX4-6,3,Additional 8-channel low-leakage mux banks,ADG1208,SOIC-16 gull-wing,Completes 48-channel acquisition with six banks,CANDIDATE REV Q,All six share A0-A2 and feed separate buffers; EN default state must be defined
+R_DIV_TOP,96,Per-channel upper divider resistors (2 per channel),TBD,1206,5.1MΩ 1% each; two in series per input,CANDIDATE REV Q,10.2MΩ upper leg; verify voltage rating and board cleanliness leakage
+R_DIV_BOTTOM,96,Per-channel lower divider resistors (2 per channel),TBD,0805/1206,470kΩ 1% each; two in parallel per input,CANDIDATE REV Q,235kΩ lower leg; ADC 1MΩ load isolated by per-bank op amp buffer
 
-PROT_IN_FAULT,48,Per-pin fault/transient protection footprint,TBD,SOT-23/SOIC gull-wing,Coordinated low-leakage input protection,OPEN,Divider tolerates listed single resistor faults at 30V; still validate connector transients and powered-off behavior
+PROT_IN_FAULT,48,Per-pin transient/fault protection network,TBD,0805/SOT-23 gull-wing,Low leakage protection coordinated with 30V continuous range,OPEN,Select after surge/ESD profile and powered-off backfeed testing; do not fit arbitrary clamp
 
 J_ADAPTER,1,Common GS hardware adapter interface,TBD,SMD connector with mechanical anchors,One common external connector and harness for GS1 HW and GS2 HW,OPEN,Confirm physical pin numbering/orientation and reconcile legacy GS1 A/B labels with GS2 1-50 numbering before routing
 R_ADAPTER_ID,0,Adapter model identification resistor,NOT FITTED,Not populated,GS1/GS2 share same physical connector; profile selected manually,NOT REQUIRED,No reliable passive model identification from common connector
 U_ADAPTER_ID,0,Adapter identification input protection,NOT FITTED,Not populated,No adapter ID circuit in initial design,NOT REQUIRED,GS1/GS2 profile selection and confirmation performed on TFT
 K_LINE30,1,ECU line 30 power switch/protection,TBD,Power package with visible leads,24V feed to common GS adapter line 30,OPEN,Size for measured steady and inrush current; independent from measurement mux
 K_LINE15,1,ECU line 15 power switch,TBD,Power package with visible leads,Controlled line 15 enable,OPEN,Interlock with selected/confirmed GS hardware profile and input-valid; exact topology TBD
+
+U_BUF1-U_BUF3,3,Dual precision unity-gain output buffers,OPA2320AIDR,SOIC-8 gull-wing,Two buffers per mux bank pair; six buffers total,CANDIDATE REV Q,Verify supply decoupling stability and ADC drive
+U_12V_MUX,1,12V buck rail for ADG1208 banks,LMR51606XFQDBVRQ1,SOT-23-6 gull-wing,12V from protected 24-30V instrument input,CANDIDATE REV Q,Calculate inductor/output network and thermal behavior; ensure VIN transient rating and 12V startup default
+L_MUX12V,1,12V mux rail inductor,TBD,Shielded SMD with accessible terminals,Value to be calculated for LMR51606 and low mux load,OPEN,Calculate ripple minimum load and stability from exact datasheet
+CIN_MUX12V,1,12V buck input bypass,TBD,1206/1210,100V X7R plus bulk as required,OPEN,Effective capacitance and placement after protected VIN surge profile
+COUT_MUX12V,1,12V mux rail output capacitor,TBD,1206/1210,25V X7R,OPEN,Select based on regulator stability and load transient
+C_MUX_DEC,6,Local ADG1208 supply bypass capacitors,TBD,0805,100nF X7R per mux plus local bulk,OPEN,Place adjacent to each mux VDD/GND
+C_OPAMP_DEC,3,Local OPA2320 supply bypass capacitors,TBD,0805,100nF X7R per SOIC-8,OPEN,Place adjacent to each op amp
+R_BUF_OUT,6,Optional op amp output isolation resistor,TBD,0805,0-100ohm footprint; DNI initially,OPTIONAL,Fit only if ADS8688 input stability/settling test requires it
