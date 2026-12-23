@@ -1,8 +1,8 @@
 Ref,Qty,Description,MPN_candidate,Package,Value_or_rating,Status,Validation_required
 J1,1,DC input connector,TBD,SMD with mechanical anchors,24-30V DC; current rating TBD,OPEN,Mechanical retention and solderability
 F1,1,Time-lag fuse,TBD,SMD,1.5A candidate; >=60VDC preferred,CANDIDATE,Time-current curve I2t breaking capacity inrush
-DREV,1,Series reverse-polarity Schottky,STPS5H100-Y,DPAK / TO-252,100V 5A,CANDIDATE,Vf at load thermal derating leakage
-TVS1,1,Unidirectional TVS,SMBJ33A,SMB,33V VRWM 600W nominal pulse,CANDIDATE,Clamp coordination at U1 VIN and transient energy
+DREV,1,Series reverse-polarity Schottky,STPS5H100-Y,DPAK / TO-252,100V 5A,ALTERNATE / DNI IF LTC4367 VALIDATED,May be replaced by back-to-back MOSFET reverse protection; compare voltage drop and thermal behavior
+TVS1,1,Unidirectional TVS,SMBJ33A,SMB,33V VRWM; published VCL max 53.3V at specified pulse,NOT APPROVED AS STANDALONE CLAMP,Only optional fast-edge device after coordination; cannot alone protect LTC3789 below 40V absolute
 U1,1,Main 24-30V to 5V buck,TPS54360B,HSOIC-8 DDA with PowerPAD,5V 3A target,CANDIDATE,PowerPAD manual solder process and thermal test
 L1,1,Main buck inductor,WE 7447797820 candidate,Shielded SMD,8.2uH Isat 5.8A Irms 5.05A,CANDIDATE,Confirm availability footprint DCR and thermal curve
 D1,1,Main buck catch diode,STPS5H100-Y,DPAK / TO-252,100V 5A,CANDIDATE,Average loss and copper thermal validation
@@ -29,4 +29,5 @@ U_ECU_PROT,1,Optional external ECU output latch/breaker,TBD,SOIC/MSOP gull-wing,
 Q_PROT,2,Optional output disconnect MOSFETs,TBD,SO-8 gull-wing,Back-to-back N-channel,TBD,Only if external latched disconnect is required; verify SOA and backfeed
 RS_OUT,1,LTC3789 output average-current sense resistor,TBD,2512 low-inductance SMD,0.10ohm provisional at ILIM=50mV for 0.5A,DRAFT,Measure ECU inrush; validate current-loop stability, threshold tolerance and resistor placement
 J_ECU,1,Protected ECU output connector,TBD,SMD with mechanical anchors,24V regulated and GND; current rating TBD,OPEN,Mechanical retention pinout and harness validation
-U_IN_OV,1,Input overvoltage disconnect / surge stopper,TBD,SOIC/MSOP gull-wing,Disconnect threshold above 30V and below LTC3789 38V operating limit,OPEN,Coordinate TVS dynamic clamp, MOSFET SOA, source impedance and transient test
+Q_IN_OV,2,Back-to-back input protection MOSFETs,TBD,Standard SO-8 gull-wing,60V or 80V N-channel logic-level; final VDS TBD,OPEN,Check transient VDS SOA RDSon Qg VGS clamp and reverse-blocking behavior
+U_IN_OV,1,Input overvoltage/undervoltage/reverse protection,LTC4367IMS8#PBF,MSOP-8 gull-wing,OV trip study 32-34V; operating 2.5-60V; withstands -40 to 100V,CANDIDATE,Calculate divider worst-case; verify response and downstream VIN below 38V; select recovery behavior
