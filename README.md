@@ -66,3 +66,7 @@ O firmware de interface ainda é demonstrativo e usa valores fictícios explicit
 
 ## Alimentação regulada da ECU
 A entrada 24–30 V requer um ramo buck-boost independente para manter 24 V regulados no conector GS. Consultar `hardware/design/ECU_24V_BUCK_BOOST_ARCHITECTURE_REV_A.md` e `hardware/design/ECU_24V_LTC3780_SSOP24_ENGINEERING_STUDY_REV_B.md`. A BOM em `bom/POWER_STAGE_PRELIMINARY.csv` inclui componentes ainda candidatos; não liberar compra/fabricação antes de validação.
+
+
+### Revisão do conversor regulado da ECU
+A revisão Rev C passa a avaliar prioritariamente o LTC3789EGN#PBF em SSOP-28, com laço de limitação média de corrente de saída integrado. Ver `hardware/design/ECU_24V_LTC3789_SSOP28_ENGINEERING_STUDY_REV_C.md`. O estudo LTC3780 SSOP-24 permanece como alternativa secundária. A proteção contra surtos na entrada até o pino VIN é um bloqueio obrigatório antes da montagem/ligação da ECU.
