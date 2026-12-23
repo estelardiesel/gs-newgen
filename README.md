@@ -111,3 +111,6 @@ A tabela de 50 posições fornecida pelo usuário foi transcrita em `data/refere
 
 ### Esclarecimento de hardware GS1/GS2
 Conforme confirmação do usuário, os conectores GS1 e GS2 são exatamente iguais; a única diferença entre as versões é o HW do módulo GS. O GS-NEWGEN utilizará um único conector e um único chicote/adaptador para ambas. A seleção GS1 HW/GS2 HW será feita na TFT e carregará a respectiva tabela de tensões. Não haverá identificação resistiva nem adaptadores distintos. A conferência de orientação/numeração entre a documentação antiga GS1 (A/B) e a tabela GS2 (1–50) permanece como validação documental antes do desenho final do chicote.
+
+### Dimensionamento da aquisição — revisão O
+A capacidade da placa foi dimensionada para 48 canais sequenciais: três multiplexadores 16:1 e um ADC candidato. A tabela GS2 tem 50 posições, sendo 4 marcadas X, 45 com valores numéricos e 1 oscilante (pino 16), resultando em 46 posições de observação. A tabela GS1 atualmente contém 35 registros mapeados. Os dois perfis usam o mesmo conjunto de conectores/chicote; a seleção GS1 HW/GS2 HW é manual na TFT. Ver `hardware/design/ACQUISITION_CHANNEL_BUDGET_SHARED_GS1_GS2_REV_O.md`. Muxes, divisores e proteções permanecem candidatos até validação de bancada.
