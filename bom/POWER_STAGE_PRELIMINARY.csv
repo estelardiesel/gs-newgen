@@ -27,10 +27,13 @@ L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,100uH
 RS_ECU,1,Inductor current sense resistor,TBD,2512 low-inductance SMD,0.15ohm preliminary for LTC3789 buck limit,DRAFT,Confirm 90mV buck and 140mV transition/boost thresholds; Kelvin route and tolerance
 U_ECU_PROT,1,Optional external ECU output latch/breaker,TBD,SOIC/MSOP gull-wing,Only if risk analysis requires latched disconnect,OPEN,First evaluate LTC3789 integrated output current loop and short-circuit behavior
 Q_PROT,2,Optional output disconnect MOSFETs,TBD,SO-8 gull-wing,Back-to-back N-channel,TBD,Only if external latched disconnect is required; verify SOA and backfeed
-RS_OUT,1,LTC3789 output average-current sense resistor,TBD,2512 low-inductance SMD,0.10ohm provisional at ILIM=50mV for 0.5A,DRAFT,Measure ECU inrush; validate current-loop stability, threshold tolerance and resistor placement
+RS_OUT,1,LTC3789 output average-current sense resistor,TBD,2512 low-inductance SMD,0.100ohm 1%; ILIM=SGND; estimated 0.475-0.530A,DRAFT,Measure ECU inrush; validate min/max threshold, current-loop stability and resistor placement
 J_ECU,1,Protected ECU output connector,TBD,SMD with mechanical anchors,24V regulated and GND; current rating TBD,OPEN,Mechanical retention pinout and harness validation
 Q_IN_OV,2,Back-to-back input protection MOSFETs,TBD,Standard SO-8 gull-wing,60V or 80V N-channel logic-level; final VDS TBD,OPEN,Check transient VDS SOA RDSon Qg VGS clamp and reverse-blocking behavior
 U_IN_OV,1,Input overvoltage/undervoltage/reverse protection,LTC4367IMS8#PBF,MSOP-8 gull-wing,OV trip study 32-34V; operating 2.5-60V; withstands -40 to 100V,CANDIDATE,Calculate divider worst-case; verify response and downstream VIN below 38V; select recovery behavior
 
-RF_IOSENSE,2,IOSENSE current-loop filter resistors,TBD,0805,100ohm typical per ADI application circuit,DRAFT,Use exact Figure 7/8 topology and correct for IOSENSE pin bias-current mismatch
+RF_IOSENSE_PLUS,1,IOSENSE+ current-loop filter resistor,TBD,0805,100ohm initial per ADI Figure 7,DRAFT,Use exact Figure 7 topology; Kelvin sensing; verify loop response
+RF_IOSENSE_MINUS,1,IOSENSE- current-loop filter resistor,TBD,0805,182ohm initial with ILIM=SGND,DRAFT,Compensates 18.3uA vs 10uA IOSENSE bias current in first order; verify loop response
 CF_IOSENSE,1,IOSENSE current-loop filter capacitor,TBD,1206/1210 or larger SMD,1uF to 2.2uF typical with 100ohm RF,DRAFT,Loop crossover target ~fSW/10; simulate and validate stability
+
+MOSFET_REFERENCE_ONLY,0,Benchmark MOSFETs from ADI DC1757B,BSC027N04LS-G / BSC010NE2LS,SuperSO8 / PG-TDSON-8,Not for manual prototype; not for new design per Infineon,DO NOT POPULATE,Reference only; package conflicts with manual soldering preference and parts marked not for new design
