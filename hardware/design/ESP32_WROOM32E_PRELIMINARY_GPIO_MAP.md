@@ -1,72 +1,54 @@
-# GS-NEWGEN — mapa preliminar de GPIO para ESP32-WROOM-32E (Pin Plan Rev A)
+# GS-NEWGEN — mapa preliminar de GPIO para ESP32-WROOM-32E (Pin Plan Rev B)
 
-## Escopo e status
-Este é um mapa de alocação preliminar para análise de recursos, assumindo módulo ESP32-WROOM-32E sem PSRAM externa. Não é pinout liberado para PCB. A variante exata do módulo, módulo TFT físico e revisão da placa devem ser confirmados antes de congelar o esquema.
+## Escopo
+Mapa de recursos para ESP32-WROOM-32E sem PSRAM externa. Não liberar PCB até confirmar MPN do módulo e pinout da TFT. Fonte: https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
 
-A referência WROOM-32E informa GPIO34/35/36/39 como somente entrada, e recomenda não utilizar GPIO6–11 ligados à flash. WROOM-32E com PSRAM pode ocupar GPIO16; confirmar MPN para não selecionar variante incompatível.
-Fonte: https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
-
-## TFT MSP3521 / ILI9488 — SPI de display (barramento dedicado)
-| Sinal | GPIO candidato | Observação |
+## TFT ILI9488 — SPI de display dedicado
+| Sinal | GPIO | Observação |
 |---|---:|---|
 | TFT_SCLK | 18 | SPI display |
-| TFT_MISO/SDO | 19 | Opcional; não conectar se módulo não precisar |
-| TFT_MOSI/SDI | 23 | SPI display |
-| TFT_CS | 27 | Chip select exclusivo |
+| TFT_MISO | 19 | Opcional, depende do módulo |
+| TFT_MOSI | 23 | SPI display |
+| TFT_CS | 27 | Exclusivo |
 | TFT_DC | 26 | Data/command |
 | TFT_RST | 25 | Reset |
-| TFT_BL_PWM | 4 | Somente via transistor/driver se corrente exigir |
+| TFT_BL_PWM | 4 | Driver/transistor se necessário |
 
-O pinout é compatível com o alvo de demonstração atual no TFT_eSPI, mas o módulo físico ainda não foi recebido/validado. Conferir a função LED/backlight e níveis antes de conectar.
-
-## ADS8688 — SPI de aquisição separado
-| Sinal | GPIO candidato | Observação |
+## ADS8688 — SPI de aquisição dedicado
+| Sinal | GPIO | Observação |
 |---|---:|---|
-| ADC_SCLK | 14 | HSPI remapeado |
-| ADC_MOSI/SDI | 13 | HSPI remapeado |
-| ADC_MISO/SDO | 21 | Entrada do ESP32; compartilhar somente após confirmar SDO tri-state quando CS inativo |
-| ADC_CS_A | 16 | A0 do decodificador |
-| ADC_CS_B | 17 | A1 do decodificador |
-| ADC_CS_C | 22 | A2 do decodificador |
-| ADC_CS_ENABLE | 32 | G1/enable do decodificador, active-high; conflito com plano inicial de botão: resolver abaixo |
+| ADC_SCLK | 14 | Sai do ESP32 para buffer de distribuição |
+| ADC_MOSI/SDI | 13 | Sai do ESP32 para buffer de distribuição |
+| ADC_MISO | 21 | Recebe a saída do mux 8:1 de SDO |
+| ADC_ADDR_A | 16 | Decoder CS e mux SDO |
+| ADC_ADDR_B | 17 | Decoder CS e mux SDO |
+| ADC_ADDR_C | 22 | Decoder CS e mux SDO |
+| ADC_CS_ENABLE | 32 | Enable do decoder; pull-down externo mantém desabilitado no boot |
 
-## Correção de alocação — botões e enable
-Para não conflitar, reservar:
-- GPIO33 = BUTTON_BACK (entrada)
-- GPIO34 = BUTTON_NEXT (entrada-only; pull-up externo)
-- GPIO35 = BUTTON_CONFIRM (entrada-only; pull-up externo)
-- GPIO36 = BUTTON_START_TEST (entrada-only; pull-up externo)
-- GPIO32 = ADC_CS_ENABLE (saída; pull-down externo para manter todos os CS inativos durante boot)
+## Lógica externa proposta
+- Decoder 3:8 gera CS ativo baixo para ADC1–ADC7; Y7 reservado.
+- Mux 8:1 seleciona o SDO individual do ADC escolhido para GPIO21.
+- Buffer digital segmenta SCLK e SDI em dois bancos (ADC1–ADC4 e ADC5–ADC7).
+- A sequência firmware desabilita CS, altera endereço, seleciona MISO e só então habilita o ADC.
+- MPNs e níveis lógicos devem ser validados antes do esquemático final.
 
-GPIO34/35/36 não possuem saída e os botões devem usar pull-ups externos; GPIO36 é input-only. Botões devem ser ligados a GND com resistor pull-up externo e debounce no firmware. GPIO32 não deve ser botão nesta revisão.
-
-## Decodificador de chip-select
-Avaliar 74HC138 em SOIC-16 (SMD, terminais expostos) para gerar sete chip-selects ativos em nível baixo a partir de três linhas de endereço. A entrada enable deve manter todos os outputs inativos durante reset/boot por resistor de pull-down adequado. Saída Y0–Y6 para sete ADS8688; Y7 reservado.
-
-Antes de aprovar:
-- conferir níveis VIH/VIL com VCC=3,3 V e ADS8688 IOVDD=3,3 V;
-- verificar tempo de propagação e glitches na troca de endereço;
-- manter enable inativo durante atualização de endereço;
-- conferir que SDO de cada ADS8688 fica em alta impedância com CS alto, conforme datasheet;
-- testar contenção MISO com osciloscópio/analisador lógico.
-Se o requisito de tri-state não for satisfeito, não compartilhar MISO; usar buffers tri-state individuais ou topologia SPI separada.
-
-## Outros sinais
-| Função | GPIO candidato | Observação |
+## Botões e status
+| Função | GPIO | Observação |
 |---|---:|---|
-| POWER_GOOD | 39 | Input-only; nível condicionado a 3,3 V |
-| UART0 TX/RX | 1 / 3 | Manter acessível para programação e log de serviço |
-| BOOT | 0 | Botão/strap de programação, manter circuito padrão Espressif |
-| EN | EN | Reset do módulo conforme referência Espressif |
+| BACK | 33 | Entrada |
+| NEXT | 34 | Somente entrada; pull-up externo |
+| CONFIRM | 35 | Somente entrada; pull-up externo |
+| START_TEST | 36 | Somente entrada; pull-up externo |
+| POWER_GOOD | 39 | Somente entrada; sinal condicionado a 3,3 V |
+| UART0 TX/RX | 1 / 3 | Programação e log |
+| BOOT | 0 | Manter circuito de boot padrão |
 
-## Riscos e verificações
-1. A seleção de GPIO é provisória; não transferir para PCB sem revisão esquemática completa.
-2. Não usar GPIO6–11.
-3. Evitar strapping pins GPIO0, 2, 5, 12, 15 para CS, botões ou sinais que possam alterar boot.
-4. Confirmar que GPIO16 está disponível na variante escolhida (não usar variante com PSRAM conectada a GPIO16).
-5. O TFT deve operar com lógica 3,3 V; não presumir tolerância 5 V.
-6. Não compartilhar barramento físico TFT/ADC nesta proposta; cada interface tem SPI separado.
-7. Confirmar compatibilidade elétrica, timing, biblioteca e pinout real do módulo antes de atualizar platformio.ini.
-
-## Estado
-Mapa preliminar criado para revisão. Nenhum GPIO é considerado congelado para fabricação.
+## Ressalvas
+- GPIO34/35/36/39 são input-only e não possuem pull-ups internos.
+- Não usar GPIO6–11 (flash).
+- Evitar GPIO0, 2, 5, 12 e 15 para sinais externos que possam alterar o boot.
+- Confirmar GPIO16 disponível na variante exata do módulo.
+- Não presumir tolerância de 5 V em GPIOs.
+- TFT e ADC permanecem em SPI separados.
+- Reset/PD dos ADS8688 não foi alocado nesta revisão; definir com supervisor/reset de hardware ou rever mapa de GPIO. Não deixar RST/PD flutuando.
+- Mapa é preliminar e não está congelado.
