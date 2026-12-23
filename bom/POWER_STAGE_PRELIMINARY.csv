@@ -20,3 +20,12 @@ COUT_U2,2,Secondary buck output capacitors,TBD,1206/1210,2x47uF X7R 10V nominal;
 RFB_U2,2,3V3 feedback divider,TBD,0805,100k/22.1k 1%,CANDIDATE,Verify output tolerance with Vref range
 CFF_U2,1,Feed-forward capacitor,TBD,0805,56pF across upper feedback resistor,CANDIDATE,Validate loop phase margin and transient response
 SUP1,1,Power-good/reset supervisor,TBD,SOT-23/SOIC gull-wing,3V3 threshold; open-drain outputs preferred,OPEN,Select threshold delay and power-on reset behavior
+
+U_ECU,1,24V regulated ECU buck-boost controller,LTC3780EG#PBF,SSOP-24 gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify crossover at VIN=VOUT; full MOSFET/inductor/sense/compensation design and thermal tests
+Q_ECU,4,External N-channel MOSFETs,TBD,SO-8 or gull-wing package,Voltage and current ratings TBD,OPEN,Select VDS RDSon Qg SOA and thermal performance
+L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,Value TBD after ripple/current-mode design,OPEN,Calculate for VIN 24/27/30V and crossover; Isat/Irms/DCR
+RS_ECU,1,Converter current sense resistor,TBD,2512 or larger SMD,Value TBD from LTC3780 sense threshold,OPEN,Use exact datasheet limits and Kelvin routing
+U_ECU_PROT,1,Independent ECU output circuit breaker,LTC4368-1/-2,MSOP-10,50mV forward sense threshold candidate,CANDIDATE,Check VOUT hot-swap limit at 24V and transient; external back-to-back MOSFETs
+Q_PROT,2,Output protection MOSFETs,TBD,SO-8 gull-wing,Back-to-back N-channel,TBD,SOA gate drive RDSon reverse current and hot-plug
+RS_PROT,1,ECU output current-limit shunt,TBD,2512 or larger SMD,0.1ohm provisional for 0.5A only,OPEN,Set only after measuring ECU startup and steady current
+J_ECU,1,Protected ECU output connector,TBD,SMD with mechanical anchors,24V regulated and GND; current rating TBD,OPEN,Mechanical retention pinout and harness validation
