@@ -69,10 +69,6 @@ C_IN_FILTER,8,Analog input filter capacitor,TBD,0805,C0G 1nF-10nF footprint opti
 U_CAN,0,CAN protocol interface,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No CAN transceiver or protocol decoding in initial GS-NEWGEN
 U_FREQ,0,Frequency/pulse input stage,NOT FITTED,Not populated,Out of scope: static pin-voltage measurement only,NOT REQUIRED,No frequency Hz pulse width or tachograph decoding in initial GS-NEWGEN
 
-U_MUX1,1,8-channel low-leakage analog multiplexer bank 1,ADG1208,SOIC-16 gull-wing,8:1 mux; 12V single supply; 3V logic inputs,CANDIDATE REV Q,Verify exact SOIC ordering code and leakage at temperature; 6 banks total
-U_MUX2,1,8-channel low-leakage analog multiplexer bank 2,ADG1208,SOIC-16 gull-wing,8:1 mux; 12V single supply; 3V logic inputs,CANDIDATE REV Q,Verify exact SOIC ordering code and leakage at temperature; 6 banks total
-U_MUX3,1,8-channel low-leakage analog multiplexer bank 3,ADG1208,SOIC-16 gull-wing,8:1 mux; 12V single supply; 3V logic inputs,CANDIDATE REV Q,Verify exact SOIC ordering code and leakage at temperature; 6 banks total
-U_MUX4-6,3,Additional 8-channel low-leakage mux banks,ADG1208,SOIC-16 gull-wing,Completes 48-channel acquisition with six banks,CANDIDATE REV Q,All six share A0-A2 and feed separate buffers; EN default state must be defined
 R_DIV_TOP,96,Per-channel upper divider resistors (2 per channel),TBD,1206,5.1MΩ 1% each; two in series per input,CANDIDATE REV Q,10.2MΩ upper leg; verify voltage rating and board cleanliness leakage
 R_DIV_BOTTOM,96,Per-channel lower divider resistors (2 per channel),TBD,0805/1206,470kΩ 1% each; two in parallel per input,CANDIDATE REV Q,235kΩ lower leg; ADC 1MΩ load isolated by per-bank op amp buffer
 
@@ -84,11 +80,10 @@ U_ADAPTER_ID,0,Adapter identification input protection,NOT FITTED,Not populated,
 K_LINE30,1,ECU line 30 power switch/protection,TBD,Power package with visible leads,24V feed to common GS adapter line 30,OPEN,Size for measured steady and inrush current; independent from measurement mux
 K_LINE15,1,ECU line 15 power switch,TBD,Power package with visible leads,Controlled line 15 enable,OPEN,Interlock with selected/confirmed GS hardware profile and input-valid; exact topology TBD
 
-U_BUF1-U_BUF3,3,Dual precision unity-gain output buffers,OPA2320AIDR,SOIC-8 gull-wing,Two buffers per mux bank pair; six buffers total,CANDIDATE REV Q,Verify supply decoupling stability and ADC drive
-U_12V_MUX,1,12V buck rail for ADG1208 banks,LMR51606XFQDBVRQ1,SOT-23-6 gull-wing,12V from protected 24-30V instrument input,CANDIDATE REV Q,Calculate inductor/output network and thermal behavior; ensure VIN transient rating and 12V startup default
-L_MUX12V,1,12V mux rail inductor,TBD,Shielded SMD with accessible terminals,Value to be calculated for LMR51606 and low mux load,OPEN,Calculate ripple minimum load and stability from exact datasheet
-CIN_MUX12V,1,12V buck input bypass,TBD,1206/1210,100V X7R plus bulk as required,OPEN,Effective capacitance and placement after protected VIN surge profile
-COUT_MUX12V,1,12V mux rail output capacitor,TBD,1206/1210,25V X7R,OPEN,Select based on regulator stability and load transient
 C_MUX_DEC,6,Local ADG1208 supply bypass capacitors,TBD,0805,100nF X7R per mux plus local bulk,OPEN,Place adjacent to each mux VDD/GND
 C_OPAMP_DEC,3,Local OPA2320 supply bypass capacitors,TBD,0805,100nF X7R per SOIC-8,OPEN,Place adjacent to each op amp
 R_BUF_OUT,6,Optional op amp output isolation resistor,TBD,0805,0-100ohm footprint; DNI initially,OPTIONAL,Fit only if ADS8688 input stability/settling test requires it
+RFBT_MUX12V,1,12V mux rail feedback upper resistor,TBD,0805,190kΩ initial candidate with 10k lower for 0.6V reference,DRAFT,Verify exact LMR51606 FB reference and feedback bias current
+RFBB_MUX12V,1,12V mux rail feedback lower resistor,TBD,0805,10.0kΩ initial candidate,DRAFT,Verify exact regulator reference and feedback bias current
+CIN_MUX12V,1,12V mux rail input bypass,TBD,1206/1210,100V X7R + bulk as required,OPEN,Place after protected VIN transient clamp; calculate effective capacitance
+COUT_MUX12V,1,12V mux rail output capacitor,TBD,1206/1210,25V X7R,OPEN,Choose to meet exact regulator stability and transient requirements
