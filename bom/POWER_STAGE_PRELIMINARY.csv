@@ -22,8 +22,8 @@ CFF_U2,1,Feed-forward capacitor,TBD,0805,56pF across upper feedback resistor,CAN
 SUP1,1,Power-good/reset supervisor,TBD,SOT-23/SOIC gull-wing,3V3 threshold; open-drain outputs preferred,OPEN,Select threshold delay and power-on reset behavior
 
 U_ECU,1,24V regulated ECU buck-boost controller,LTC3789IGN#PBF,SSOP-28 narrow gull-wing,4-switch non-inverting 24V buck-boost 0.5A provisional,CANDIDATE,Verify 30V continuous and input transients below 38V operating/40V abs; crossover, current loops and thermal tests
-Q_ECU,4,External N-channel MOSFETs,TBD,SO-8 or gull-wing package,Voltage and current ratings TBD,OPEN,Select VDS RDSon Qg SOA and thermal performance
-L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,100uH preliminary; Isat >=1.5A Irms >=0.8A,DRAFT,Check ripple at VIN=30V; validate transition mode and losses
+Q_ECU,4,External N-channel MOSFETs,DMT67M8LSS,SO-8 conventional gull-wing,60V; 8.4mohm max at 4.5V; Qg 20nC typ,CANDIDATE ONLY,Verify full datasheet SOA Qg/Qgd thermal behavior switch-node overshoot and supply availability; not released
+L_ECU,1,ECU buck-boost inductor,TBD,Shielded SMD with accessible terminals,220uH preliminary for 200kHz; Isat >=1.5A Irms >=0.8A,DRAFT,Check ripple at VIN=30V; validate transition mode boost region core loss DCR and size
 RS_ECU,1,Inductor current sense resistor,TBD,2512 low-inductance SMD,0.15ohm preliminary for LTC3789 buck limit,DRAFT,Confirm 90mV buck and 140mV transition/boost thresholds; Kelvin route and tolerance
 U_ECU_PROT,1,Optional external ECU output latch/breaker,TBD,SOIC/MSOP gull-wing,Only if risk analysis requires latched disconnect,OPEN,First evaluate LTC3789 integrated output current loop and short-circuit behavior
 Q_PROT,2,Optional output disconnect MOSFETs,TBD,SO-8 gull-wing,Back-to-back N-channel,TBD,Only if external latched disconnect is required; verify SOA and backfeed
@@ -37,3 +37,5 @@ RF_IOSENSE_MINUS,1,IOSENSE- current-loop filter resistor,TBD,0805,182ohm initial
 CF_IOSENSE,1,IOSENSE current-loop filter capacitor,TBD,1206/1210 or larger SMD,1uF to 2.2uF typical with 100ohm RF,DRAFT,Loop crossover target ~fSW/10; simulate and validate stability
 
 MOSFET_REFERENCE_ONLY,0,Benchmark MOSFETs from ADI DC1757B,BSC027N04LS-G / BSC010NE2LS,SuperSO8 / PG-TDSON-8,Not for manual prototype; not for new design per Infineon,DO NOT POPULATE,Reference only; package conflicts with manual soldering preference and parts marked not for new design
+
+FREQ_ECU,1,LTC3789 switching frequency setting,TBD,0805 resistor or strap,200kHz nominal starting point; FREQ=SGND per datasheet,DRAFT,Measure actual oscillator tolerance and controller thermal behavior; compare 300/400kHz only after validation
