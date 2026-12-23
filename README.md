@@ -84,3 +84,6 @@ A arquitetura funcional, o primeiro candidato SO-8 DMT67M8LSS, o estudo de frequ
 
 ### LTC3789 — pinagem e térmica Rev G
 A pinagem SSOP-28 GN foi conferida diretamente no datasheet. A Rev G registra a conectividade pino a pino, a topologia A/B/C/D e a pendência térmica do EXTVCC: `hardware/design/LTC3789_SSOP28_PIN_CONNECTIVITY_AND_THERMAL_REV_G.md`. Foi incluída na BOM uma fonte auxiliar regulada de 6,5–8V como estudo para EXTVCC; ainda sem componente selecionado.
+
+### Alimentação auxiliar EXTVCC — revisão H
+A fonte auxiliar de 8,072V para o LTC3789 está estudada em `hardware/design/EXTVCC_8V_AUXILIARY_SUPPLY_LMR51606_REV_H.md`. Candidato: LMR51606XFQDBVRQ1, SOT-23-6 gull-wing, sem pad térmico inferior. A BOM inclui indutor e passivos provisórios; o circuito depende de validação térmica, carga EXTVCC, PGOOD e sequência de partida.
