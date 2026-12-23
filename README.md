@@ -102,3 +102,6 @@ Escopo confirmado: medir somente níveis de tensão DC nos pinos. Sem frequênci
 
 ### Entrada estática e lógica dos multiplexadores — revisão M
 A revisão `hardware/design/STATIC_INPUT_CHANNEL_PROTECTION_AND_MUX_LOGIC_REV_M.md` corrige a compatibilidade lógica: multiplexador alimentado em 3,3V é preferível para controle direto pelo ESP32. O divisor 1MΩ/120kΩ é apenas estudo para 0–30V, e proteção fail-safe por pino, inclusive com equipamento desligado e falha de resistor, continua pendente. O CD74HC4067 não está aprovado; fuga pode comprometer precisão.
+
+### Adaptadores universais GS1/GS2 — revisão N
+A unidade principal será comum aos dois modelos, com chicotes adaptadores externos intercambiáveis e seleção de perfil na TFT. A revisão `hardware/design/UNIVERSAL_GS1_GS2_ADAPTER_AND_PROFILE_REV_N.md` define identificação elétrica do adaptador, intertravamento contra perfil incorreto e separação dos condutores de alimentação das entradas de medição. O mapeamento GS2 ainda precisa ser localizado/validado; nenhum pino ou valor GS2 será presumido.
